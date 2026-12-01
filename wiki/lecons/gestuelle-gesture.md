@@ -1,6 +1,6 @@
 # Gestuelle (gesture)
 
-## Gestuelle (TapGesture, GragGesture, MagnificationGesture, etc.)
+## Gestuelle (TapGesture, DragGesture, MagnificationGesture, etc.)
 
 Il est possible de faire réagir notre application SwiftUI à différentes gestuelles.
 
@@ -88,28 +88,32 @@ Optionnellement, il est possible d'effectuer une tâche lorsque le mouvement se 
 
 ```swift title="SwiftUI"
 struct ContentView: View {
-  @State private var positionCercle: CGPoint = CGPoint(x: 100, y: 100)
-
-  var body: some View {
-    Circle()
-      .frame(width: 50)
-      .position(positionCercle)
-      .gesture(
-        DragGesture()
-          .onChanged { value in
-            positionCercle = value.location
-          }
-          .onEnded { value in
-            ...
-          }
+  @State var position: CGPoint = CGPoint(x: 100, y: 100)
+  @State var couleur: Color = Color.primary
+    var body: some View {
+        Circle()
+        .foregroundStyle(couleur)
+        .frame(width:60)
+        .position(position)
+        .gesture(
+          DragGesture()
+            .onChanged { value in
+              position = value.location
+              couleur = Color.orange
+            }
+            .onEnded { _ in
+              couleur = Color.primary
+            }
       )
-  }
+    }
 }
 ```
 
-Ce simple code (sans le .onEnded) permet de faire ceci à l'aide d'un doigt :
+Ce simple code permet de faire ceci à l'aide d'un doigt :
 
-[](./images/SwiftUI-DragGesture.mp4)
+<video controls loop muted playsinline width="300">
+  <source src="./images/SwiftUI-DragGesture.webm" type="video/webm">
+</video>
 
 ## Reproduire des gestuelles sur le simulateur
 
@@ -125,10 +129,42 @@ Pour simuler le mouvement des doigts pour agrandir ou pour rapetisser une image 
 
 - Appuyez sur la touche <kbd>⌥ Option</kbd>. Deux cercles gris gris apparaîtront pour simuler deux doigts.
 
-  ![Option](images/Xcode-Simulateur-OptionPourDeuxDoigts.png)
+  ![Option](images/Xcode-Simulateur-OptionPourDeuxDoigts.webp)
 - Avec la souris, faites glisser l'un des cercles pour le rapprocher ou pour l'éloigner de l'autre.
 
 Notez que ceci n'aura d'effet que si l'application est codée pour réagir à cette gestuelle.
+
+
+
+```swift title="SwiftUI"
+struct ContentView: View {
+  @State var position: CGPoint = CGPoint(x: 100, y: 100)
+  @State var couleur: Color = Color.primary
+    var body: some View {
+        Circle()
+        .foregroundStyle(couleur)
+        .frame(width:60)
+        .position(position)
+        .gesture(
+          DragGesture()
+            .onChanged { value in
+              position = value.location
+              couleur = Color.orange
+            }
+            .onEnded { _ in
+              couleur = Color.primary
+            }
+      )
+    }
+}
+```
+
+Ce simple code permet de faire ceci à l'aide de deux doigts :
+
+<video controls loop muted playsinline width="300">
+  <source src="./images/SwiftUI-MagnifyGesture.webm" type="video/webm">
+</video>
+
 
 ??? info "Pour plus d'information"
 

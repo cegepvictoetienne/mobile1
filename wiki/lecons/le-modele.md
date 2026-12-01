@@ -28,30 +28,33 @@ Ceci n'est pas obligatoire mais si vous croyez que les instances d'un modèle po
 
 Pour répondre à ce protocole, il devra avoir une propriété nommée `id` dont la valeur définit chaque instance de façon unique.
 
-```swift title="Fichier Models/Item.swift (version structure)"
-struct Item: Identifiable {
-  var id: Int
-  var code: String
-  var titre: String
+=== "struct"   
 
-  // les structures ont un constructeur par défaut
-}
-```
+    ```swift title="Models/Item.swift"
+    struct Item: Identifiable {
+      var id: Int
+      var code: String
+      var titre: String
 
-```swift title="Fichier Models/Item.swift (version classe)"
-class Item: Identifiable {
-  var id: Int
-  var code: String
-  var titre: String
+      // les structures ont un constructeur par défaut
+    }
+    ```
+=== "class"  
 
-  // le constructeur est requis dans une classe
-  init(id: Int = 0, code: String = "", titre: String = "") {
-    self.id = id
-    self.code = code
-    self.titre = titre
-  }
-}
-```
+    ```swift title="Models/Item.swift"
+    class Item: Identifiable {
+      var id: Int
+      var code: String
+      var titre: String
+
+      // le constructeur est requis dans une classe
+      init(id: Int = 0, code: String = "", titre: String = "") {
+        self.id = id
+        self.code = code
+        self.titre = titre
+      }
+    }
+    ```
 
 Au besoin, un modèle peut contenir des méthodes et des [propriétés calculées](tableaux-dictionnaires-structures-et-classes.md#les-proprietes-calculees).
 
@@ -113,7 +116,7 @@ Dans une base de données, nous avons l'habitude de travailler avec un nombre en
 
 Mais hors de la base de données, la notion d'auto-incrément et plus difficile à réaliser.
 
-C'est pourquoi il est plus intéressant de travailler avec un autre type d'indentifiant, par exemple un UUID ou un ULID.
+C'est pourquoi il est plus intéressant de travailler avec un autre type d'indentifiant, par exemple un UUID.
 
 ### UUID
 
@@ -130,25 +133,3 @@ struct Item: Identifiable {
   var titre: String
 }
 ```
-
-### ULID
-
-Un [ULID](https://github.com/ulid/spec/blob/master/README.md) (**Universally Unique Lexicographically sortable IDentifier**) est une autre façon de générer un identifiant unique.
-
-Leur avantage par rapport aux UUID : une partie du ULID est basée sur le temps donc on peut ordonner les ULID.
-
-Par contre, avec Swift, il faudra utiliser une bibliothèque tierce pour pouvoir les utiliser, par exemple <https://github.com/yaslab/ULID.swift/blob/master/Sources/ULID/ULID.swift> (ajouter le paquet au projet ou simplement copier les fichiers `ULID.swift` et `Data+Base32.swift` dans le projet).
-
-Son utilisation est très semblable à celle de UUID.
-
-```swift title="Swift"
-ulid = ULID()
-```
-
-La valeur générée consiste en 26 caractères alphanumériques. Les 10 premiers représentent le temps et les 16 suivants sont générés au hasard.
-
-Ex : 01JORG0BTY377EV0YM7BGEPKX1
-
-??? info "Pour plus d'information"
-
-    « UUID vs ULID, How ULID improves write speeds ». Maingi Samuel. <https://medium.com/@sammaingi5/uuid-vs-ulid-how-ulid-improves-write-speeds-d16b23505458>
