@@ -14,10 +14,12 @@ Pour modifier ce nom :
 
 - Dans le navigateur de projet de Xcode (s'il n'est pas visible, cliquez sur l'icône de chemise ![Icône chemise, filière](images/Xcode-IconeChemise.png) dans la zone de gauche), cliquez sur le nom du projet.
 
-  ![Navigateur de projet](images/Xcode-NavigateurDeProjet.png)
+  ![Navigateur de projet](images/Xcode-NavigateurDeProjet.png)  
+
 - Dans l'onglet **General**, section **Identity**, entrez le nom désiré dans la zone **Display Name**.
 
-  ![Display Name](images/Xcode-DisplayName.png)
+  ![Display Name](images/Xcode-DisplayName.png)  
+
 - Afin que le nouveau nom soit correctement pris en compte, vous devez demander une recompilation à neuf à l'aide du menu **Product** / **Clean Build Folder**.
 
   ![Clean Build Folder](images/Xcode-CleanBuildFolder.png)
@@ -26,11 +28,11 @@ Pour modifier ce nom :
 
 Il est possible d'installer (déployer) une application sur un iPhone sans passer par l'App Store.
 
-Ce processus porte le nom de **sideload**.
+Ce processus porte le nom de téléchargement hors magasin (**sideload**).
 
-Un **sideload** peut être réalisé à partir de fichiers .IPA, de fichiers .DEB ou encore à partir du code source de l'application.
+Un téléchargement hors magasin peut être réalisé à partir de fichiers `.ipa`, de fichiers `.deb` ou encore à partir du code source de l'application.
 
-Dans cet article, je vous montre comment procéder au **sideload** à partir du code source.
+Dans cet article, je vous montre comment procéder au téléchargement à partir du code source.
 
 ### Matériel requis
 
@@ -42,7 +44,7 @@ Il vous faudra également un compte iCloud (gratuit).
 
 ### Limites de la méthode
 
-Idéalement, l'application devrait être associée à un compte Apple Developer Program ($) avant d'être installée sur un iPhone (**Signing & Capabilities** / **Team**). Ceci permet d'utiliser le **sideload** pour installer une application de façon durable.
+Idéalement, l'application devrait être associée à un compte Apple Developer Program ($) avant d'être installée sur un iPhone (**Signing & Capabilities** / **Team**). Ceci permet d'utiliser le **téléchargement hors magasin** pour installer une application de façon durable.
 
 Dans le cas où l'application est associée à compte de développeur personnel (**Personal Team** – gratuit), l'application peut être installée afin de réaliser des tests mais le certificat de l'application sera invalidé (**revoked**) après une semaine. De plus, le nombre d'applications installées à partir d'un compte de développeur personnel est limité à 3.
 
@@ -56,41 +58,47 @@ Si vous tentez d'ouvrir votre application sur le iPhone plus d'une semaine aprè
 - Déverrouillez le iPhone.
 - Sur le iPhone, quand vous voyez la fenêtre qui demande si vous pouvez faire confiance à cet ordinateur, cliquez sur **Se fier**.
 
-  ![Faire confiance à cet ordinateur](images/iPhone-FaireConfianceACetOrdinateur.png)
+  ![Faire confiance à cet ordinateur](images/iPhone-FaireConfianceACetOrdinateur.png)  
+
 - Ouvrez votre projet dans Xcode.
-- Rendez-vous dans le menu **Product** / **Destination** puis choisissez votre iPhone.
+- Rendez-vous dans le menu **Product** / **Destination** puis choisissez votre iPhone.  
 
   ![Product / Destination](images/Xcode-ProductDestination.png)
 
   Si vous voyez le message « Developer mode disabled » à côté du nom du téléphone, vous devrez effectuer ces manipulations.
 
-  - ![Developer mode disabled](images/Xcode-DeveloperModeDisabled.png)
+  - ![Developer mode disabled](images/Xcode-DeveloperModeDisabled.png)  
 
     Sur le iPhone, rendez-vous dans **Réglages**.
   - Cliquez sur **Confidentialité et sécurité**.
   - Au bas de l'écran, activez le mode développeur.
 - Dans le navigateur de projet de Xcode (s'il n'est pas visible, cliquez sur l'icône de chemise ![Icône chemise, filière](images/Xcode-IconeChemise.png) dans la zone de gauche), cliquez sur le nom du projet.
 
-  ![Navigateur de projet](images/Xcode-NavigateurDeProjet.png)
+  ![Navigateur de projet](images/Xcode-NavigateurDeProjet.png)  
+    
 - Dans l'onglet **General**, section **Identity**, assurez-vous d'avoir un nom conforme pour le **Bundle Identifier**. Il s'agit généralement d'un nom de domaine en format inverse, par exemple com.mondomaine, ou si vous ne possédez pas de nom de domaine, d'une chaîne du genre com.nomfamilleprenom. Le tout sera suivi d'un point puis d'une chaîne pour identifier le projet.
 
   Vérifiez également la version de iOS requise pour l'application. Si le iPhone est à une version inférieure, vous devrez modifier le numéro de version dans la zone **Minimum Deployments**.
 
   Au passage, si ce n'est pas déjà fait, soignez le **Display Name** qui apparaîtra un peu partout, notamment sous l'icône de l'application.
 
-  ![Bundle indentifier](images/Xcode-BundleIdentifier.png)
+  ![Bundle indentifier](images/Xcode-BundleIdentifier.png)  
+
 - Cliquez sur l'onglet **Signing & Capabilities**.
 - Si votre compte iCloud n'est pas encore associé à Xcode, vous verrez le message `Signing for "MonProjet" requires a development team`{ .erreur }.
 
   Cliquez sur **Add Account** vis-à-vis de **Team** puis fournissez votre code d'usager iCloud de même que votre mot de passe.
 
-  ![Signing & Capabilities](images/Xcode-SigningAndCapabilities.png)
+  ![Signing & Capabilities](images/Xcode-SigningAndCapabilities.png)  
+
 - Pour débuter le téléversement sur le téléphone, cliquez sur le bouton **Start the active scheme**.
 
-  ![Start the active scheme](images/Xcode-StartTheActiveScheme.png)
+  ![Start the active scheme](images/Xcode-StartTheActiveScheme.png)  
+
 - Si un mot de passe vous est demandé (codesign veut accéder à la clé « Apple Development » de votre trousseau), Xcode attend le mot de passe associé à votre compte sur l'ordinateur. Ceci n'a pas besoin d'être un compte administrateur. Entrez le code que vous utilisez lorsque vous ouvrez le MacBook.
 
-  ![codesign veut accéder à la clé « Apple Development » de votre trousseau](images/Xcode-CodesignVeutAccederALaCleAppleDevelopment.png)
+  ![codesign veut accéder à la clé « Apple Development » de votre trousseau](images/Xcode-CodesignVeutAccederALaCleAppleDevelopment.png)  
+
 - L'application sera compilée et si tout se passe bien, elle sera installée sur le iPhone.
 
 ### Permettre l'exécution de l'application sur le iPhone
@@ -108,7 +116,8 @@ Pour autoriser l'exécution des applications associées à votre compte de déve
 - Rendez-vous dans **Réglages** / **Général** / **VPN et gestion de l'appareil**.
 - Cliquez sur votre compte de développeur.
 
-  ![Gestion des appareils](images/iPhone-GestionDesAppareils.png)
+  ![Gestion des appareils](images/iPhone-GestionDesAppareils.png)  
+  
 - Cliquez sur **Faire confiance à ...**.
 
   ![Autoriser les applications du développeur](images/iPhone-AutoriserApplicationsDuDeveloppeur.png)

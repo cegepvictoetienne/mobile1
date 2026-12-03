@@ -4,11 +4,9 @@
 
 Une vue parent peut transmettre de l'information à la vue enfant vers laquelle elle navigue.
 
-Ceci est particulièrement intéressant dans une liste d'items qui permet d'afficher la page de détail de chaque item à partir d'une même vue enfant.
-
 D'abord, la vue enfant définiera les propriétés dont elle a besoin.
 
-```swift title="Fichier Views/VueDetail.swift"
+```swift title="Views/VueDetail.swift"
 struct VueDetail: View {
   var description: String
   var inventaire: Int
@@ -31,7 +29,7 @@ NavigationLink(destination: VueDetail(description: "Item XYZ", inventaire: 36)) 
 
     « View Communication Patterns in SwiftUI ». Vadim Bulavin. <https://www.vadimbulavin.com/passing-data-between-swiftui-views/>
 
-## De la vue enfant vers la vue parent (@Binding et @Bindable))
+## De la vue enfant vers la vue parent (@Binding et @Bindable)
 
 Une vue enfant peut récolter des informations qu'elle doit rendre à la vue parent.
 
@@ -73,13 +71,6 @@ struct VueEnfant: View {
 }
 ```
 
- Le résultat de cette application de démonstration n'est pas esthétique mais on y voit bien le fonctionnement du @Binding.
-
-|  |  |  |  |  |
-| --- | --- | --- | --- | --- |
-| Voici la vue parent avant d'afficher la vue enfant. |  | La vue enfant contient un bouton qui permet de modifier la valeur de la variable du parent. |  | Voici à nouveau la vue parent après que l'usager ait cliqué sur le bouton dans la vue enfant. |
-| Avant de cliquer sur le bouton |  | Avant de cliquer sur le bouton |  | Après avoir cliqué sur le bouton |
-
 ### Variable observable sans liaison
 
 Une variable est observable dans différentes situations, par exemple :
@@ -93,7 +84,7 @@ Une vue enfant peut travailler avec cette variable, qu'elle recevra en paramètr
 
 ```swift title="Vue parent (SwiftUI)"
 struct VueParent: View {
-  @Query(sort: \Item.code) var items: [Item]   // la variable est observable
+  @Observable var items: [Item]   // la variable est observable
 
   var body: some View {
     NavigationStack {
@@ -154,11 +145,10 @@ struct VueEnfant: View {
 
     «  What's the difference between @Bindable and @Binding?  ». Hacking with Swift. <https://www.hackingwithswift.com/quick-start/swiftdata/whats-the-difference-between-bindable-and-binding>
 
-## Variables globales (@Environment et @EnvironmentObject)
+## Variables globales (@Environment)
 
-Si l'application a besoin de passer un objet entre des vues qui ne sont pas directement liées, par exemple de la vue parent vers l'enfant de son enfant, il est possible de travailler avec l'attribut (**property wrapper**) [@Environment](https://developer.apple.com/documentation/swiftui/environment) lorsque la classe est décorée avec [@Observable](observer-les-changements-a-un-objet.md) ou [@EnvironmentObject](https://developer.apple.com/documentation/swiftui/environmentobject) si vous utilisez l'ancienne technique qui consiste à [conformer la classe au protocole ObservableObject](../complements/fonctions-obsoletes-ou-anciennes-syntaxes.md#observableobject-published-et-stateobject).
+Si l'application a besoin de passer un objet entre des vues qui ne sont pas directement liées, par exemple de la vue parent vers l'enfant de son enfant, il est possible de travailler avec l'attribut (**property wrapper**) [@Environment](https://developer.apple.com/documentation/swiftui/environment) lorsque la classe est décorée avec [@Observable](observer-les-changements-a-un-objet.md)
 
-Prenons l'exemple de cette classe observable.
 
 ```swift title="Fichier MaClasse.swift"
 @Observable
