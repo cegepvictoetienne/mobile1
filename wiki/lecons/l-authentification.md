@@ -21,7 +21,7 @@ Pour que votre application demande une authentifiation lors de son ouverture, su
   ![Souhaitez-vous autoriser « Mon Projet » à utiliser Face ID? Mon Projet a beson d'utiliser Face ID pour valider votre identité.](images/SwiftUI-MessagePermissionFaceID.png)
 - Afin de maximiser la réutilisation du code entre applications, je vous conseille de placer le code d'authentification dans sa propre classe. Les changements seront transmis à la vue principale grâce au [mécanisme d'observation](observer-les-changements-a-un-objet.md).
 
-  ```swift title="Fichier Authentification.swift (SwiftUI)"
+  ```swift title="Authentification.swift (SwiftUI)"
   import Foundation
   import LocalAuthentication
 
@@ -61,7 +61,7 @@ Pour que votre application demande une authentifiation lors de son ouverture, su
   ```
 - Dans ContentView, instanciez un objet Authentification. Dans le onAppear(), appelez la méthode authentifier(). Affichez les détails sensibles de la vue seulement si l'authentification a eu lieu.
 
-  ```swift title="Fichier ContentView.swift (SwiftUI)"
+  ```swift title="ContentView.swift (SwiftUI)"
   struct ContentView: View {
     @State private var authentification: Authentification = Authentification()
     ...

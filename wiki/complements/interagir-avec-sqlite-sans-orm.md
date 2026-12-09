@@ -19,7 +19,7 @@ Le code pour interagir avec la BD devrait idéalement être placé dans son prop
 
 Le constructeur de la classe se chargera d'ouvrir la base de données. Le code pour cette opération sera placé dans la méthode `ouvrirBD()`.
 
-```swift title="Fichier GestionBD.swift"
+```swift title="GestionBD.swift"
 import Foundation
 import SQLite3
 
@@ -132,7 +132,7 @@ Le modèle contiendra une propriété pour chaque champ de la table. Les types d
 
 Une telle structure permettra notamment de travailler avec un tableau de ce modèle qui contiendra les résultats de la requête.
 
-```swift title="Fichier Models/Item.swift"
+```swift title="Models/Item.swift"
 import Foundation
 
 struct Item: Identifiable {
@@ -153,7 +153,7 @@ Le premier paramètre de cette fonction est toujours le pointeur créé lors de 
 
 Le second paramètre est un nombre qui représente la position du champ dans la requête, 0 étant le premier champ.
 
-```swift title="Fichier GestionBD.swift"
+```swift title="GestionBD.swift"
 /**
  Retrouve la liste des items dans la base de données en ordre de code.
 

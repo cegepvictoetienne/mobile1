@@ -72,7 +72,7 @@ Voici un exemple de fichier AHAP qui fait une seule petite vibration. Il est tir
 
 Vous y retrouverez les mêmes concepts (impulsion **transcient** ou **continous** et pour chacune, **intensity** et **sharpness**) que lorsque le patron est défini par programmation.
 
-```text title="Fichier AHAP"
+```text title="AHAP"
 {
   "Version": 1.0,
   "Pattern": [
@@ -98,7 +98,7 @@ Vous y retrouverez les mêmes concepts (impulsion **transcient** ou **continous*
 
 Voici un fichier un peu plus complexe que j'ai créé à l'aide de l'application Web [Captain AHAP](https://ahap.fancypixel.it/).
 
-```text title="Fichier AHAP"
+```text title="AHAP"
 {
   "Version": 1,
   "Pattern": [
@@ -182,7 +182,7 @@ Ce fichier devra [être ajouté dans le paquet de l'application](les-fichiers-du
 
 Voici un exemple de fichier AHAP qui charge un fichier .wav.
 
-```text title="Fichier AHAP"
+```text title="AHAP"
 {
   "Version": 1,
   "Pattern": [

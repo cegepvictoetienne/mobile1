@@ -76,7 +76,7 @@ La technique demande une petite instruction supplémentaire dans le code pour fa
 
 Ajoutez une instruction `print()` pour faire afficher le chemin où le fichier est ouvert.
 
-```swift title="Fichier GestionBD.swift"
+```swift title="GestionBD.swift"
 do {
   let urlApplicationSupport = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
   .appendingPathComponent("mabd.db")

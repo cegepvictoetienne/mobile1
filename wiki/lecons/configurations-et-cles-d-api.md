@@ -10,7 +10,7 @@ Avec SwiftUI, l'utilisation d'une énumération placée dans son propre fichier 
 
 Plusieurs développeurs aiment nommer ce fichier `AppConfig.swift` et le placer directement à la racine du projet.
 
-```swift title="Fichier AppConfig.swift"
+```swift title="AppConfig.swift"
 enum AppConfig {
   static let urlApi = "https://urlapi.com"
   static let versionMinimale = 3.2
@@ -61,7 +61,7 @@ Dans le fichier de configuration, il suffit de créer des paires `cle = valeur`.
 
 Remarquez que dans l'en-tête du fichier, Xcode a pris soin d'indiquer dans un commentaire un URL vers la documentation de ce type de fichier.
 
-```text title="Fichier secrets.xcconfig"
+```text title="secrets.xcconfig"
 // Configuration settings file format documentation can be found at:
 // https://developer.apple.com/documentation/xcode/adding-a-build-configuration-file-to-your-project
 
@@ -108,7 +108,7 @@ Si vous n'avez pas déjà créé un tel fichier, ajoutez-le maintenant.
 
 L'extraction de la donnée sensible se fera comme suit :
 
-```swift title="Fichier AppConfig.swift"
+```swift title="AppConfig.swift"
 enum AppConfig {
   static let uneCle = "une valeur"
   static var cleApiMeteo: String {
@@ -119,7 +119,7 @@ enum AppConfig {
 
 Au besoin, une propriété calculée permettra de mieux réagir en cas de problème :
 
-```swift title="Fichier AppConfig.swift"
+```swift title="AppConfig.swift"
 enum AppConfig {
   static let uneCle = "une valeur"
   static var cleApiMeteo: String {
@@ -164,7 +164,7 @@ Voici un exemple de service Web intermédiaire.
 
 Les informations sensibles seront stockées dans un fichier en dehors de la racine Web.
 
-```php title="Fichier /safe-config/serviceintermediaire-config.inc (safe-config doit être hors de la racine Web)"
+```php title="/safe-config/serviceintermediaire-config.inc (safe-config doit être hors de la racine Web)"
 <?php
   return [
     'cleApi' => '2fa6caa92319.....8efa130d78d59B0',
@@ -173,7 +173,7 @@ Les informations sensibles seront stockées dans un fichier en dehors de la raci
 
 Le code du service Web ressemblera à ceci :
 
-```php title="Fichier serviceintermediaire/index.php"
+```php title="serviceintermediaire/index.php"
 $ip = $_SERVER['REMOTE_ADDR'];
 $maxRequetes = 10;
 $periodeSecondes = 60;
@@ -212,7 +212,7 @@ echo $response;   // la réponse du service avec API sera transmise au .app
 
 Dans l'application SwiftUI, le fichier de configuration pointera vers un URL différent lorsque l'application est compilée pour la production.
 
-```text title="Fichier AppConfig.swift"
+```text title="AppConfig.swift"
 enum AppConfig {
   static var cleApi: String {
     Bundle.main.infoDictionary?["CLE_API"] as? String ?? ""

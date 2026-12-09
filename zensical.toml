@@ -111,7 +111,6 @@ nav = [
      {"Quelques vues SwiftUI" = "complements/quelques-vues-swiftui.md"},
      {"Quelques modifieurs" = "complements/quelques-modifieurs.md"},
      {"Les formulaires SwiftUI" = "complements/les-formulaires-swiftui.md"},
-     {"Fonctions obsolètes ou anciennes syntaxes" = "complements/fonctions-obsoletes-ou-anciennes-syntaxes.md"},
    ],
    },
    {"Outils et environnement" = [

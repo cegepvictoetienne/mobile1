@@ -78,7 +78,7 @@ Pour créer votre premier site Web sous ce projet, modifiez les fichiers sous `a
 Dans ce dossier, modifiez app.py.
 
 
-```python title="Fichier app/app.py"
+```python title="app/app.py"
 @app.route("/")
 def index():
     return jsonify(message="Hello, World!")

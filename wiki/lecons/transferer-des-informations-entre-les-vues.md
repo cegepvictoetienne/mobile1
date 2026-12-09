@@ -150,7 +150,7 @@ struct VueEnfant: View {
 Si l'application a besoin de passer un objet entre des vues qui ne sont pas directement liées, par exemple de la vue parent vers l'enfant de son enfant, il est possible de travailler avec l'attribut (**property wrapper**) [@Environment](https://developer.apple.com/documentation/swiftui/environment) lorsque la classe est décorée avec [@Observable](observer-les-changements-a-un-objet.md)
 
 
-```swift title="Fichier MaClasse.swift"
+```swift title="MaClasse.swift"
 @Observable
 class MaClasse {
   var options = ["Option 1", "Option 2", "Option 3"]
@@ -162,7 +162,7 @@ Un objet de cette classe peut être injecté dans l'environnement afin d'être p
 
 Dans cet exemple, l'objet est déclaré dans le ContentView.
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
   @State private var monObjet = MaClasse()
 
@@ -180,7 +180,7 @@ struct ContentView: View {
 
 La vue enfant (ou ses descendants) pourront accéder à l'objet à l'aide de `@Environment`.
 
-```swift title="Fichier VueSelection.swift"
+```swift title="VueSelection.swift"
 struct VueSelection: View {
   @Environment(MaClasse.self) var monObjet
   @State private var optionChoisie: String?

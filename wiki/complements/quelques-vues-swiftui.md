@@ -690,7 +690,7 @@ Notez que si la liste avait été tirée d'une base de données SwiftData, il n'
 
 Toutefois, passer une fonction en paramètre pour modifier la liste demeure une bonne pratique puisque ça permet de garder la vue enfant indépendante de la source des données qui pourrait être, par exemple, un tableau en mémoire, une base de données, un appel réseau. La logique métier se trouve centralisée dans la vue parent, ce permet une séparation propre entre l'interface et la logique.
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
 
   @State private var items: [Item] = [
@@ -722,7 +722,7 @@ struct ContentView: View {
 }
 ```
 
-```swift title="Fichier UnItem.swift"
+```swift title="UnItem.swift"
 struct UnItem: View {
   let item: Item
   let onDelete: () -> Void   // ce code est défini dans la vue parent
@@ -787,7 +787,7 @@ Si le `confirmationDialog` mène à une suppression, une fois la suppression ré
 
 Remarquez qu'ici encore, le `confirmationDialog` a été attaché directement au bouton pour qu'il apparaisse vis-à-vis ce dernier.
 
-```swift title="Fichier DetailsItem.swift"
+```swift title="DetailsItem.swift"
 struct DetailsItem: View {
   let item: Item
   let onDelete: () -> Void   // ce code est défini dans la vue parent

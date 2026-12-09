@@ -2,7 +2,7 @@
 
 Dans le fichier principal de l'application (ex : MonProjetApp.swift), le code initial du projet SwiftUI déclare une propriété `body` qui retourne on objet de type [Scene](https://developer.apple.com/documentation/swiftui/scene).
 
-```swift title="Fichier MonProjetApp.swift"
+```swift title="MonProjetApp.swift"
 import SwiftUI
 
 @main
@@ -19,7 +19,7 @@ Il est possible de déterminer dans quelle phase cette scène se trouve et d'eff
 
 Nous utliserons pour cela la propriété [scenePhase](https://developer.apple.com/documentation/swiftui/environmentvalues/scenephase).
 
-```swift title="Fichier MonProjetApp.swift"
+```swift title="MonProjetApp.swift"
 import SwiftUI
 
 @main
@@ -49,7 +49,7 @@ struct MonProjetApp: App {
 
 Il est également possible de vérifier la phase d'une vue en particulier.
 
-```swift title="Fichier MonProjetApp.swift"
+```swift title="MonProjetApp.swift"
 import SwiftUI
 
 struct MaVue: View {

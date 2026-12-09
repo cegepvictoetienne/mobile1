@@ -16,7 +16,7 @@ Une ou plusieurs variables d'état dans la vue principale permettront de spécif
 
 La vue principale appellera la sous-vue avec les paramètres désirés puis le constructeur de la sous-vue ajustera la requête.
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
 
  @State private var optionTriChoisie: Int = 1
@@ -67,7 +67,7 @@ Important : dans la sous-vue, il doit y avoir une barre de soulignement devant l
 
 Autrement dit, ce n'est pas la propriété qui est changée mais bien la requête qui initialise la propriété, disponible via la propriété encapsulée.
 
-```swift title="Fichier ListeItems.swift"
+```swift title="ListeItems.swift"
 struct ListeItems: View {
   @Query(filter: #Predicate<Item> { $0.actif == true },sort: \Item.nom) var items: [Item]
 

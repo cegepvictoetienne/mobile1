@@ -96,7 +96,7 @@ NavigationStack {
 }
 ```
 
-```swift title="Fichier Views/VueAjouterItem.swift"
+```swift title="Views/VueAjouterItem.swift"
 import SwiftUI
 
 struct AjouterItem: View {
@@ -118,7 +118,7 @@ On lui passera en paramètre un `value` et c'est le [.navigationDestination(for:
 
 Ceci est souvent utilisé dans une liste d'instances quand on doit passer l'instance courante en paramètre à la vue enfant.
 
-```swift title="Fichier Views/ContentView.swift"
+```swift title="Views/ContentView.swift"
 struct ContentView: View {
   @Query(sort: \Categorie.titre) var categories: [Categorie]
 
@@ -140,7 +140,7 @@ struct ContentView: View {
 
 Et dans la vue enfant, la catégorie sera reçue en paramètre.
 
-```swift title="Fichier Views/ListeItems.swift"
+```swift title="Views/ListeItems.swift"
 struct ListeItems: View {
   var categorie: Categorie
 
@@ -236,7 +236,7 @@ Ceci est particulièrement intéressant dans une liste d'items qui permet d'affi
 
 D'abord, la vue enfant définiera les propriétés dont elle a besoin.
 
-```swift title="Fichier Views/VueDetail.swift"
+```swift title="Views/VueDetail.swift"
 struct VueDetail: View {
   var description: String
   var inventaire: Int

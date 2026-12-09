@@ -58,14 +58,6 @@ struct ContentView: View {
 
 Note : il est aussi possible d'utiliser `@Bindable` plutôt que `@State` afin de permettre à la vue enfant de modifier la variable à l'aide d'une vue qui requiert une liaison, par exemple `TextField`.
 
-## Avant iOS 17
-
-La macro `@Observable` n'existe que depuis iOS 17, sorti en septembre 2023.
-
-Auparavant, le mécanisme d'observation était réalisé à l'aide de [ObservableObject，@Published et @StateObject](../complements/fonctions-obsoletes-ou-anciennes-syntaxes.md#observableobject-published-et-stateobject).
-
-L'ancien mécanisme fonctionne toujours mais lorsqu'on développe pour iOS 17 ou plus récent, on préférera travailler avec la macro `@Observable` puisqu'elle est plus simple à mettre en oeuvre. De plus, `@Observable` est plus performant grâce à la compilation des macros.
-
 ??? info "Pour plus d'information"
 
     « Migrating from the Observable Object protocol to the Observable macro ». Apple. <https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro>

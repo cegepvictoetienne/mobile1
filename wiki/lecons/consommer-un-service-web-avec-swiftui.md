@@ -171,7 +171,7 @@ Remarquez qu'il n'est pas obligatoire que la structure reçoive toutes les infor
 
 Cette variable n'est jamais utilisée dans le code que je vous présente plus bas mais j'ai choisi de la placer dans ma structure au cas où je voudrais en tenir compte plus tard.
 
-```swift title="Fichier Models/ReponseApi.swift"
+```swift title="Models/ReponseApi.swift"
 /// Pour recevoir les informations en provenance de l'API Cat Api : https://api.getcat.dev/ (aucune clé requise)
 struct ReponseApi: Decodable {
   var url: String

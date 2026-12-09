@@ -9,12 +9,12 @@ Si cela vous arrive, il est possible de générer cette liste manuellement.
 - Le type du fichier doit être **Strings File** et le fichier doit absolument s'appeler `Localizable.strings`. Il s'agit du même nom de fichier que si les chaînes avaient été générées automatiquement puis importées au projet. Si vous avez plusieurs langues à supporter, chaque fichier portera ce même nom et sera placé dans un dossier dont le nom correspond à la langue suivi de `.lproj`, par exemple `en.lproj` ou `fr-CA.lproj`.
 - Dans chacun des fichiers, vous devez entrer manuellement les chaînes à localiser, une ligne par chaîne. Chaque ligne sera au format :   
 
-  ```text title="Fichier Localizable.strings"
+  ```text title="Localizable.strings"
   "Texte retrouvé dans le code" = "Valeur localisée";
   ```
 - Pour localiser le nom de l'application ainsi que les valeurs que vous avez entrées dans Info.plist, pour chaque langue supportée, créez un nouveau fichier de localisation au même endroit que le premier. Le fichier doit s'appeler `InfoPlist.strings`.
 - Cette fois, c'est le nom de chaque clé Info.plist que vous devez entrer ainsi que sa valeur localisée.
 
-  ```text title="Fichier InfoPlist.strings"
+  ```text title="InfoPlist.strings"
   "CFBundleDisplayName" = "Valeur localisée";
   ```

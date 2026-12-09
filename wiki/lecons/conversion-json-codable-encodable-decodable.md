@@ -10,7 +10,7 @@ Le type [Codable](https://developer.apple.com/documentation/swift/codable) est u
 
 L'encodage est parfois appelé [sérialisation](https://fr.wikipedia.org/wiki/S%C3%A9rialisation) et le décodage, désérialisation.
 
-Ceci permettra notamment [de transférer des données à un service Web et de recevoir la réponse de ce service Web](../complements/fonctions-obsoletes-ou-anciennes-syntaxes.md#consommer-un-service-web-technique-traditionnelle).
+Ceci permettra notamment de transférer des données à un service Web et de recevoir la réponse de ce service Web.
 
 Prenons un modèle `Item` défini comme suit :
 
@@ -321,7 +321,7 @@ Dans une application SwiftUI, lorsqu'on [encode des données au format JSON](con
 
 Par défaut, quand on fait un [print()](deboguer-une-application-swiftui.md#print-debugprint-dump) de la chaîne encodée, on ne voit que sa taille.
 
-```swift title="Fichier Models/Item.swift"
+```swift title="Models/Item.swift"
 struct Item: Encodable {
   var code: String
   var titre: String

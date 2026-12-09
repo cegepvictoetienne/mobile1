@@ -60,7 +60,7 @@ Au besoin, un modèle peut contenir des méthodes et des [propriétés calculée
 
 Il est possible d'imbriquer des modèles. Par exemple, on pourrait avoir un modèle Panier dont une des propriété est de type Item.
 
-```swift title="Fichier Models/Item.swift"
+```swift title="Models/Item.swift"
 struct Panier: Identifiable {
   var id: Int
   var item: Item
@@ -70,7 +70,7 @@ struct Panier: Identifiable {
 
 Note : si le modèle utilise autre chose que des types primitifs, vous pourriez avoir un `import` à ajouter.
 
-```swift title="Fichier Models/Item.swift (version classe)"
+```swift title="Models/Item.swift (version classe)"
 import SwiftUI
 
 struct Carte: Identifiable {

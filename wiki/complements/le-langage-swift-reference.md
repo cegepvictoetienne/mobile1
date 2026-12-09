@@ -371,7 +371,7 @@ Le nom de la structure sera un mot au singulier.
 
 Dans la structure, les propriétés sont définies avec le mot-clé `var` et les méthodes, avec le mot-clé `func`.
 
-```swift title="Fichier Models/Ami.swift"
+```swift title="Models/Ami.swift"
 import Foundation
 
 struct Ami {
@@ -408,7 +408,7 @@ De cette façon, l'instance pourra être créée à l'aide du **memberwise initi
 
 Dans un projet SwiftUI, les extensions peuvent être placées à différents endroits selon la structure de fichiers dont vous vous êtes dotés. Dans le cas d'une extension à une structure que vous avez créée, il est intéressant de la placer dans le même fichier que la structure.
 
-```swift title="Fichier Models/Ami.swift"
+```swift title="Models/Ami.swift"
 extension Ami {
   init(prenom: String) {
     self.prenom = prenom
@@ -445,7 +445,7 @@ Dans la classe, les propriétés sont définies avec le mot-clé `var` et les m�
 
 Il est obligatoire de définir au moins un constructeur.
 
-```swift title="Fichier Models/Ami.swift"
+```swift title="Models/Ami.swift"
 import Foundation
 
 class Ami {

@@ -122,7 +122,7 @@ Lorsque l'application sera lancée, SwiftData créera automatiquement la base de
 
 Voici un exemple d'un modèle SwiftData :
 
-```swift title="Fichier Models/Item.swift"
+```swift title="Models/Item.swift"
 import Foundation
 import SwiftData
 
@@ -156,7 +156,7 @@ Si vous avez déjà codé un modèle, vous devez apporter quelques ajustements p
 
 - ceci est optionnel mais permet d'améliorer légèrement les performances : marquer la classe avec `final`
 
-```swift title="Fichier Models/Item.swift"
+```swift title="Models/Item.swift"
 import Foundation
 import SwiftData
 
@@ -191,7 +191,7 @@ Dans le fichier de l'application (fichier dont le nom est au format `MonProjetAp
 - ajoutez l'instruction `import SwiftData`
 - ajoutez ceci à `WindowGroup` : `.modelContainer(for: Item.self)` (remplacer `Item` par le nom de votre modèle)
 
-```swift title="Fichier MonProjetApp.swift"
+```swift title="MonProjetApp.swift"
 import SwiftUI
 import SwiftData
 
@@ -213,7 +213,7 @@ Lorsqu'une application utilise plusieurs tables, donc plusieurs modèles, il y a
 - Si l'un des modèles a une relation avec l'autre modèle, par exemple un Item a une propriété de type Categorie, il n'est pas nécessaire de faire référence à Categorie car SwiftData retrouvera cette information tout seul.
 - Si rien ne relie deux modèles, il suffit de les faire suivre comme suit :
 
-  ```swift title="Fichier MonProjetApp.swift"
+  ```swift title="MonProjetApp.swift"
   import SwiftUI
   import SwiftData
 
@@ -234,7 +234,7 @@ Dans le cas où l'application se charge [d'insérer des données initiales dans 
 
 On fera tout de même appel à `.modelContainer` mais plutôt que de lui passer les modèles en paramètre, on fera appel au conteneur qui est responsable de l'insertion des données (ici, il s'appelle `preloadAppContainer`).
 
-```swift title="Fichier MonProjetApp.swift"
+```swift title="MonProjetApp.swift"
 import SwiftUI
 import SwiftData
 
@@ -275,7 +275,7 @@ Le modèle de la table parent aura une référence au modèle de la table enfant
 
 Pour que SwiftData puisse établir la relation, il faut initialiser le tableau dès sa déclaration.
 
-```swift title="Fichier Models/Categorie.swift"
+```swift title="Models/Categorie.swift"
 @Model
 final class Categorie {
   var titre: String
@@ -302,7 +302,7 @@ Le modèle de la table enfant doit avoir une référence au modèle de la table 
 
 Pour que SwiftData puisse faire correctement le lien entre la table parent et la table enfant, cette propriété doit être un optionnel, c'est-à-dire qu'elle peut avoir la valeur nil, tel qu'indiqué par le point d'interrogation.
 
-```swift title="Fichier Models/Item.swift"
+```swift title="Models/Item.swift"
 @Model
 final class Item {
   var code: String
@@ -327,7 +327,7 @@ final class Item {
 
 Puisqu'il y a une relation entre les deux modèles, le ModelContainer n'a besoin que du nom d'une des classes. Il sera capable de retrouver l'autre par lui-même.
 
-```swift title="Fichier MonProjetApp.swift"
+```swift title="MonProjetApp.swift"
 @main
 struct MonProjetApp: App {
   var body: some Scene {
@@ -349,7 +349,7 @@ La macro sera placée sur la même ligne ou au-dessus du tableau d'items.
 
 Dans cet exemple, si on détruit une catégorie, tous les items de cette catégorie se verront attribuer la valeur nil dans la propriété categorie.
 
-```swift title="Fichier Models/Categorie.swift"
+```swift title="Models/Categorie.swift"
 @Model
 final class Categorie {
   var titre: String
@@ -361,7 +361,7 @@ final class Categorie {
 
 Dans cet exemple, si on détruit une catégorie, tous les items de cette catégorie seront également supprimés
 
-```swift title="Fichier Models/Categorie.swift"
+```swift title="Models/Categorie.swift"
 @Model
 final class Categorie {
   var titre: String
@@ -425,7 +425,7 @@ Il faut alors apporter une modification importante au fichier de l'application d
 
 Le modifieur `.modelContainer()` recevra le nouveau conteneur plutôt que le modèle de données.
 
-```swift title="Fichier MonProjetApp.swift"
+```swift title="MonProjetApp.swift"
 import SwiftUI
 import SwiftData
 
@@ -446,7 +446,7 @@ Voici un extrait de code qui permet d'insérer des données initiales dans une t
 
 Cet extrait sera placé dans le nouveau fichier, que j'ai choisi d'appeler `PreloadAppContainer.swift`, placé au même endroit que `ContentView.swift`.
 
-```swift title="Fichier PreloadAppContainer.swift"
+```swift title="PreloadAppContainer.swift"
 // Inspiré de https://www.andrewcbancroft.com/blog/ios-development/data-persistence/pre-populate-swiftdata-persistent-store/
 
 import SwiftData
@@ -513,7 +513,7 @@ Avec cette structure en place, les données de la table parent sont le point de 
 
 Le plus intéressant, c'est que SwiftData saura enregistrer l'identifiant de la catégorie dans la table des items même si on a plutôt défini les items dans l'objet Categorie.
 
-```swift title="Fichier PreloadAppContainer.swift"
+```swift title="PreloadAppContainer.swift"
 // Inspiré de https://www.andrewcbancroft.com/blog/ios-development/data-persistence/pre-populate-swiftdata-persistent-store/
 
 import SwiftData
@@ -587,7 +587,7 @@ let preloadAppContainer: ModelContainer = {
 
 Dans le cas où l'application a besoin de travailler avec des tables qui ne sont pas liées entre elles, par exemple Item et Configuration, l'approche est légèrement différente.
 
-```swift title="Fichier PreloadAppContainer.swift"
+```swift title="PreloadAppContainer.swift"
 // Inspiré de https://www.andrewcbancroft.com/blog/ios-development/data-persistence/pre-populate-swiftdata-persistent-store/ import Foundation
 
 import SwiftData
@@ -974,7 +974,7 @@ Je vous présente ici des techniques qui permettent de lister les éléments d'u
 
 La technique à privilégier consiste à stocker une version triée dans une propriété calculée dans la classe de la table parent.
 
-```swift title="Fichier Models/Categorie.swift"
+```swift title="Models/Categorie.swift"
 @Model
 final class Categorie {
   var titre: String
@@ -993,7 +993,7 @@ La liste triée est immédiatement disponible.
 
 Dans cet exemple, j'ai utilisé [NavigationLink avec .navigationDestination](les-applications-multivues.md) pour afficher les items d'une catégorie sur une autre page.
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
   @Query(sort: \Categorie.titre) var categories: [Categorie]
 
@@ -1012,7 +1012,7 @@ struct ContentView: View {
 }
 ```
 
-```swift title="Fichier ListeItems.swift"
+```swift title="ListeItems.swift"
 struct ListeItems: View {
   var categorie: Categorie
 
@@ -1035,7 +1035,7 @@ Une autre technique consiste à trier les données de la table enfant à l'aide 
 
 Mais attention : en faisant `.sorted()` dans le body, le tri sera refait à chaque recalcul de la vue. Ceci pourrait nuire aux performances quand le nombre d'éléments à trier est élevé.
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
   @Query(sort: \Categorie.titre) var categories: [Categorie]
 
@@ -1054,7 +1054,7 @@ struct ContentView: View {
 }
 ```
 
-```swift title="Fichier ListeItems.swift"
+```swift title="ListeItems.swift"
 struct ListeItems: View {
   var categorie: Categorie
 
@@ -1079,7 +1079,7 @@ Elle consiste à trier la liste dans le .onAppear() et à stocker le résultat d
 
 Attention : il faudra mettre cette autre variable à jour manuellement lorsque les données de la base de données seront modifiées.
 
-```swift title="Fichier ListeItems.swift"
+```swift title="ListeItems.swift"
 struct ListeItems: View {
   var categorie: Categorie
   @State private var itemsTries: [Item] = []
@@ -1121,7 +1121,7 @@ Prenons le cas où une application doit retrouver le premier ou le dernier enreg
 
 Je vous propose une solution qui consiste à ajouter une propriété calculée dans la classe de la table parent.
 
-```swift title="Fichier Models/Categorie.swift"
+```swift title="Models/Categorie.swift"
 @Model
 final class Categorie {
   var titre: String

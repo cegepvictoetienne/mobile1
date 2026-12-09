@@ -195,7 +195,7 @@ Afin de rendre le tout plus lisible, il est possible de placer le code des barre
 Le nom de la structure doit respecter LaCassePascal.  
 Le code sera placé dans un fichier qui porte le même nom que la structure, dans un dossier nommé `Views`.
 
-```swift title="Fichier Views/ToolbarPrincipal.swift"
+```swift title="Views/ToolbarPrincipal.swift"
 struct ToolbarPrincipal: ToolbarContent {
 
   ...   // on pourrait ici déclarer des propriétés requises pour la barre d'outils
@@ -225,7 +225,7 @@ struct ToolbarPrincipal: ToolbarContent {
 
 Chaque vue pourra utiliser les barres d'outils ainsi codées et, si désiré, ajouter leurs propres barres d'outils.
 
-```swift title="Fichier de la vue (ex : ContentView.swift)"
+```swift title="de la vue (ex : ContentView.swift)"
 NavigationStack {
   // contenu de la vue
   //...

@@ -10,7 +10,7 @@ Elle utilise les ondes Wi-Fi, les ondes cellulaires ou les ondes GPS afin de dé
 
 Il est à noter que l'usager peut en tout temps désactiver la précision de la géolocalisation sur son iPhone : **Réglages** / **Confidentialité et sécurité** / **Service de localisation** / Clic sur l'application souhaitée / Décocher **Positon exacte**.
 
-Attention : le code présenté ici utilise [ObservableObject](fonctions-obsoletes-ou-anciennes-syntaxes.md#observableobject-published-et-stateobject) plutôt que la technique moderne [@Observable](../lecons/observer-les-changements-a-un-objet.md). À vous de l'adapter pour cibler iOS 17 ou plus.
+Attention : le code présenté ici utilise ObservableObject plutôt que la technique moderne [@Observable](../lecons/observer-les-changements-a-un-objet.md). À vous de l'adapter pour cibler iOS 17 ou plus.
 
 ### Permission requise
 
@@ -92,7 +92,7 @@ De plus, ce délégué pourra également assurer que la position soit trouvée d
 
 Afin de bien découper le code, la classe du délégué sera placée dans son propre fichier.
 
-```swift title="Fichier LocationManager.swift"
+```swift title="LocationManager.swift"
 import Foundation
 import CoreLocation
 
@@ -136,7 +136,7 @@ Un troisième service permet d'être avisé lorsque l'appareil mobile est dépla
 
 Voici finalement la vue qui utilise la classe du délégué présenté plus haut :
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
 
   @StateObject var locationManager = LocationManager()   // C'est ici qu'entre autres, la permission est demandée puis que les données de localisation sont lues.
@@ -179,9 +179,9 @@ Depuis iOS 13.4, il faut d'abord demander la permission avec `locationManager.re
 
 Notez que votre application devra [actualiser les données en arrière-plan](https://developer.apple.com/documentation/corelocation/handling_location_updates_in_the_background). Ceci est très demandant au niveau de la batterie. N'utilisez cette fonctionnalité que si vous en avez vraiment besoin.
 
-Attention : le code présenté ici utilise [ObservableObject](fonctions-obsoletes-ou-anciennes-syntaxes.md#observableobject-published-et-stateobject) plutôt que la technique moderne [@Observable](../lecons/observer-les-changements-a-un-objet.md). À vous de l'adapter pour cibler iOS 17 ou plus.
+Attention : le code présenté ici utilise ObservableObject plutôt que la technique moderne [@Observable](../lecons/observer-les-changements-a-un-objet.md). À vous de l'adapter pour cibler iOS 17 ou plus.
 
-```swift title="Fichier LocationManager.swift"
+```swift title="LocationManager.swift"
 import Foundation
 import CoreLocation
 

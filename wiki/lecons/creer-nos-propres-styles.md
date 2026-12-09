@@ -8,12 +8,6 @@ Pour faciliter notre travail, il est possible d'utiliser des styles préprogramm
 
 Dans un dossier nommé `Styles`, les styles personnalisés seront définis dans un fichier dont le nom est en CassePascal (ex : IconeToolbar, ExtensionText).
 
-Je vous explique ici comment définir un style avec différentes techniques :
-
-- [Protocole ...Style](creer-nos-propres-styles.md#styles-personnalises)
-- [Modifieurs de vues](creer-nos-propres-styles.md#styles-personnalises)
-- [Extensions](creer-nos-propres-styles.md#styles-personnalises)
-
 ### Protocole ...Style
 
 Que ce soit avec un style préprogrammé ou un style personnalisé, il est possible d'appliquer le style à certaines vues à l'aide d'une structure qui répond à un protocole spécifique :
@@ -24,8 +18,6 @@ Que ce soit avec un style préprogrammé ou un style personnalisé, il est possi
 - List - [ListStyle()](https://developer.apple.com/documentation/swiftui/liststyle)
 - Toggle - [ToggleStyle()](https://developer.apple.com/documentation/swiftui/togglestyle)
 - etc.
-
-Des exemples suivent dans les prochaines sections.
 
 #### Styles préprogrammés
 
@@ -52,7 +44,7 @@ On définira une structure qui répond à un protocole dont le nom se termine pa
 
 Sa méthode _body() (ou makeBody(), selon le protocole utilisé) contiendra la liste des modifieurs associés à ce style.
 
-```swift title="Fichier Styles/MonTextFieldStyle.swift"
+```swift title="Styles/MonTextFieldStyle.swift"
 struct MonTextFieldStyle: TextFieldStyle {
   func _body(configuration: TextField<_Label>) -> some View {
     configuration
@@ -66,7 +58,7 @@ struct MonTextFieldStyle: TextFieldStyle {
 }
 ```
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
   ...
   var body: some View {
@@ -97,7 +89,7 @@ Dans le cas d'un bouton, il est intéressant de voir une petite modification de 
 
 Voici un style personnalisé qui permet de changer légèrement l'apparence du bouton sur le clic.
 
-```swift title="Fichier Styles/MonButtonStyle.swift"
+```swift title="Styles/MonButtonStyle.swift"
 struct MonButtonStyle: ButtonStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
@@ -111,7 +103,7 @@ struct MonButtonStyle: ButtonStyle {
 }
 ```
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
   ...
   var body: some View {
@@ -131,10 +123,6 @@ Et quand on clique sur le bouton :
 
 ![ButtonStyle](images/SwiftUI-ButtonStyleClic.png)
 
-#### Style avec paramètres
-
-Pour créer un style qui réagira différemment selon la valeur d'un paramètre, voir la fiche « [Styles avec paramètres](creer-nos-propres-styles.md#styles-avec-parametres) ».
-
 ### Modifieurs de vues (ViewModifier)
 
 Pour certains types de vues, il n'est pas possible de définir directement un style personnalisé. C'est le cas notamment avec Text() et avec Image().
@@ -147,7 +135,7 @@ Son fonctionnement est très semblables à celui des styles prédéfinis. Cepend
 
 Voici comment styliser du texte de façon efficace et non répétitive lorsque plusieurs éléments textuels nécessitent une apparence semblable.
 
-```swift title="Fichier Styles/TexteAccent.swift"
+```swift title="Styles/TexteAccent.swift"
 struct TexteAccent: ViewModifier {
   func body(content: Content) -> some View {
     return content
@@ -159,7 +147,7 @@ struct TexteAccent: ViewModifier {
 }
 ```
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
   ...
   var body: some View {
@@ -177,7 +165,7 @@ struct ContentView: View {
 
 Le modifieur que je vous propose permet d'entourer n'importe quelle image d'un cercle gris avec bordure et ombrage.
 
-```swift title="Fichier Styles/ImageRonde.swift"
+```swift title="Styles/ImageRonde.swift"
 struct ImageRonde: ViewModifier {
   func body(content: Content) -> some View {
     return content
@@ -192,7 +180,7 @@ struct ImageRonde: ViewModifier {
  }
 ```
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
   ...
   var body: some View {
@@ -219,7 +207,7 @@ Il faudra utiliser une extension pour pouvoir utiliser des modifieur spécifique
 
 Si l'extension définit plusieurs styles pour un type de vue, tous pourront être placés dans le même fichier.
 
-```swift title="Fichier Styles/ExtensionImage.swift"
+```swift title="Styles/ExtensionImage.swift"
 extension Image {
   func imageRonde() -> some View {
     self
@@ -235,17 +223,13 @@ extension Image {
 }
 ```
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
   ...
   Image("bob").imageRonde()
   ...
 }
 ```
-
-#### Extension avec paramètres
-
-Tout comme pour les styles, il est possible de passer un paramètre à une extension. Voir la fiche « [Styles avec paramètres](creer-nos-propres-styles.md#styles-avec-parametres) ».
 
 ??? info "Pour plus d'information"
 
@@ -255,7 +239,7 @@ Tout comme pour les styles, il est possible de passer un paramètre à une exten
 
 Il est possible de créer un style qui réagira différemment selon la valeur d'un paramètre.
 
-```swift title="Fichier Styles/MonButton.swift"
+```swift title="Styles/MonButton.swift"
 struct MonButton: ButtonStyle {
   var actif: Bool = true
 
@@ -272,7 +256,7 @@ struct MonButton: ButtonStyle {
 
 Voici un exemple d'utilisation de ce style :
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
   @State private var plein: Bool = false
 
@@ -291,7 +275,7 @@ struct ContentView: View {
 
 Tout comme pour les styles, il est possible de passer un paramètre à une extension.
 
-```swift title="Fichier Styles/ExtensionImage.swift"
+```swift title="Styles/ExtensionImage.swift"
 extension Image {
   func ImageRonde(dimension: Double = 200) -> some View {
     self
@@ -309,7 +293,7 @@ extension Image {
 
 Et pour l'utiliser :
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
   ...
   Image("bob").ImageRonde(dimension: 100)

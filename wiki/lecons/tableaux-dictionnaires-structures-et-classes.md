@@ -435,7 +435,7 @@ De cette façon, l'instance pourra être créée à l'aide du **memberwise initi
 
 Dans un projet SwiftUI, les extensions peuvent être placées à différents endroits selon la structure de fichiers dont vous vous êtes dotés. Dans le cas d'une extension à une structure que vous avez créée, il est intéressant de la placer dans le même fichier que la structure.
 
-```swift title="Fichier Models/Ami.swift"
+```swift title="Models/Ami.swift"
 extension Ami {
   init(prenom: String) {
     self.prenom = prenom

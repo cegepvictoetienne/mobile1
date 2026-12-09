@@ -14,7 +14,7 @@ Dans SwiftUI, tout ce qui apparaît à l'écran est une vue. En fait, les élém
 
 Par défaut, une vue a déjà été créée pour vous : `ContentView`.   
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
   ...
 }

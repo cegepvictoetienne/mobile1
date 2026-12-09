@@ -44,7 +44,7 @@ Dans votre projet Xcode, vous avez deux possibilités :
 
 - Ajouter une ligne à cet effet dans le commentaire d'en-tête du fichier `ContentView.swift`
 
-  ```swift title="Fichier ContentView.swift"
+  ```swift title="ContentView.swift"
   // ContentView.swift
   // MonProjet
   //
@@ -55,6 +55,6 @@ Dans votre projet Xcode, vous avez deux possibilités :
   ou
 - L'indiquer dans un fichier `readme.txt` placé dans le dossier `dev` de votre application (le dossier `dev` doit avoir été créé via le Finder et ne pas apparaître dans Xcode).
 
-  ```text title="Fichier dev/readme.txt"
+  ```text title="dev/readme.txt"
   Source du AppIcon : Gemini
   ```

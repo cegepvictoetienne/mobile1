@@ -32,13 +32,13 @@ Voici les détails de cette commande :
 
 Par exemple, pour permettre à l'usager toto d'éditer le fichier hosts sans mot de passe (commande `/usr/bin/nano /etc/hosts`) :
 
-```text title="Fichier /etc/sudoers"
+```text title="/etc/sudoers"
 toto ALL=(ALL) NOPASSWD: /usr/bin/nano /etc/hosts
 ```
 
 Permettre à l'usager eleve de lancer sans mot de passe tous les exécutables situés dans son dossier ~/Applications :
 
-```text title="Fichier /etc/sudoers"
+```text title="/etc/sudoers"
 eleve ALL=(ALL) NOPASSWD: /Users/eleve/Applications/*/Contents/MacOS/*
 ```
 
@@ -67,7 +67,7 @@ C'est le fichier [sudoers](gestion-des-droits-pour-usagers-non-administrateurs.m
 
 Pour les usagers qui font partie du groupe `admin`, voici la ligne qui leur permet d'utiliser `sudo`.
 
-```text title="Fichier /etc/sudoers"
+```text title="/etc/sudoers"
 %admin ALL=(ALL) ALL
 ```
 

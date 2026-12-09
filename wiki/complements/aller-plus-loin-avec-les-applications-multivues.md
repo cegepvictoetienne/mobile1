@@ -2,18 +2,13 @@
 
 ## Retourner à n'importe quelle vue de la pile (NavigationPath)
 
-Dans une application SwiftUI qui utilise un ou plusieurs [NavigationLink](../lecons/les-applications-multivues.md), il est possible de revenir à la vue précédente :
-
-- à l'aide du [bouton de retour](fonctions-obsoletes-ou-anciennes-syntaxes.md#texte-du-bouton-de-retour-dans-la-vue-enfant) généré automatiquement par SwiftUI
-- à l'aide de [la méthode dismiss()](fonctions-obsoletes-ou-anciennes-syntaxes.md#texte-du-bouton-de-retour-dans-la-vue-enfant)
-
-Il est également possible de dépiler la pile d'appel vers la vue désirée et non seulement vers la vue précédente.
+Il est possible de dépiler la pile d'appel vers la vue désirée et non seulement vers la vue précédente.
 
 Ceci est réalisé à l'aide de la structure [NavigationPath](https://developer.apple.com/documentation/swiftui/navigationpath) qui doit être passée en paramètre au NavigationStack. Cette structure permet de retenir ce qui est dans la pile des vues.
 
 Pour pouvoir dépiler comme désiré, le NavigationLink devra travailler avec [.navigationDestination()](../lecons/les-applications-multivues.md).
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
   @State private var path = NavigationPath()
 
@@ -49,7 +44,7 @@ Cette barre d'outils permet de :
 - retourner directement à la page d'accueil en réinitialisant la pile : `path = NavigationPath()`
 - retourner à un niveau donné en dépilant jusqu'à ce que la pile contienne le nombre désiré d'éléments.
 
-```swift title="Fichier VueDetail.swift"
+```swift title="VueDetail.swift"
 struct VueDetail: View {
   var item: Item
   @Binding var path: NavigationPath
@@ -72,7 +67,7 @@ struct VueDetail: View {
 }
 ```
 
-```swift title="Fichier ToolbarVuesEnfant.swift"
+```swift title="ToolbarVuesEnfant.swift"
 struct ToolbarVuesEnfant: ToolbarContent {
   @Binding var path: NavigationPath
 
@@ -148,7 +143,7 @@ Son comportement ressemble à celui de [alert()](quelques-vues-swiftui.md#messag
 
 Voici un exemple d'application qui affiche un popup avec `sheet()`.
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
   @State private var afficher: Bool = false
 
@@ -171,7 +166,7 @@ En ajoutant un bouton qui fait un [dismiss()](https://developer.apple.com/docume
 
 Il est tout de même possible de le refermer en le faisant glisser vers le bas.
 
-```swift title="Fichier ConditionsUtilisation.swift"
+```swift title="ConditionsUtilisation.swift"
 struct MaVue: View {
   @Environment(\.dismiss) private var dismiss
 

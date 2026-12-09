@@ -99,7 +99,7 @@ Il remplira un tableau associatif avec les informations qu'il souhaite fournir e
 
 L'application mobile pourra lire l'information retournée et réagir en conséquence.
 
-```php title="Fichier monservice/synchro-clients.php"
+```php title="monservice/synchro-clients.php"
 ...
 $tableauRetour = [...];
 
@@ -138,7 +138,7 @@ Important : les informations d'authentification pour la BD ne doivent pas être 
   
 Je vous propose de les placer dans un dossier placé directement à la racine de votre dossier personnel chez votre hébergeur, donc en dehors de la racine du service Web.
 
-```php title="Fichier /safe-config/monservice-config.inc (safe-config doit être hors de la racine Web)"
+```php title="/safe-config/monservice-config.inc (safe-config doit être hors de la racine Web)"
 <?php
   return [
     'serveurBD' => '127.0.0.1',
@@ -148,7 +148,7 @@ Je vous propose de les placer dans un dossier placé directement à la racine de
 ];
 ```
 
-```php title="Fichier monservice/synchro-clients.php (PHP 8.x)"
+```php title="monservice/synchro-clients.php (PHP 8.x)"
 $dossierRacine = dirname(__FILE__, 2);   // ajuster selon le niveau de hiérarchie du fichier actuel
 $config = require "$dossierRacine/safe-config/monservice-config.inc";
 
@@ -229,7 +229,7 @@ Je vous propose ici une première version du service Web que vous pouvez adapter
 
 Cette version est perfectible et se veut un simple départ pour éviter de tout construire à partir de zéro.
 
-```php title="Fichier monservice/synchro-clients.php (PHP 8.x)"
+```php title="monservice/synchro-clients.php (PHP 8.x)"
 <?php
 
 /**
@@ -655,7 +655,7 @@ La technique pour effectuer un tel test est expliquée dans la fiche « [Tester 
 
 Une fois le service Web écrit et testé, vous êtes prêts à le consommer dans votre application.
 
-- [avec SwiftUI](../complements/fonctions-obsoletes-ou-anciennes-syntaxes.md#consommer-un-service-web-technique-traditionnelle)
+- avec SwiftUI
 
 ??? info "Pour plus d'information"
 

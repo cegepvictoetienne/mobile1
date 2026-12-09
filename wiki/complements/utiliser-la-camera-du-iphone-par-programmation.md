@@ -491,7 +491,7 @@ Quand on clique sur **Fichiers enregistrés**, on obtient un aperçu de chaque i
 
 Voici le code de cette application.
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 import SwiftUI
 
 struct MonBouton: ButtonStyle {
@@ -651,7 +651,7 @@ struct ContentView: View {
 }
 ```
 
-```swift title="Fichier FichiersEnregistresView.swift"
+```swift title="FichiersEnregistresView.swift"
 import SwiftUI
 
 struct FichiersEnregistresView: View {

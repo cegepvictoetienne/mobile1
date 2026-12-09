@@ -42,7 +42,7 @@ Ici, on utilise `\.self`, c'est-à-dire un hash que Swift produit pour identifie
 
 Prenons le cas où l'application travaille avec cette structure :
 
-```swift title="Fichier Models/Item.swift"
+```swift title="Models/Item.swift"
 struct Item {
   var code: String
   var titre: String
@@ -71,7 +71,7 @@ Si deux items avaient le même code, l'application pourrait avoir un comportemen
 
 Si la collection utilisée dans la boucle répond au protocole [Identifiable](https://developer.apple.com/documentation/swift/identifiable), la boucle `ForEach` sera plus simple puisque SwiftUI saura automatiquement comment identifier chaque élément de façon unique.
 
-```swift title="Fichier Models/Item.swift"
+```swift title="Models/Item.swift"
 struct Item: Identifiable {
   var id: Int
   var code: String

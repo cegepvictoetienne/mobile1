@@ -179,7 +179,7 @@ Dans cet exemple, on travaille avec une vue qui affiche les catégories et, pour
 
 La requête va donc chercher les données de la table parent (categories), ce qui donne accès aux données de la table enfant (items).
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
   @Query(sort: \Categorie.titre) var categories: [Categorie]
 
@@ -200,7 +200,7 @@ struct ContentView: View {
 
 Si on veut, pour une catégorie donnée, supprimer un des items, il ne faut pas procéder comme suit :
 
-```swift title="Fichier ListeItems.swift"
+```swift title="ListeItems.swift"
 struct ListeItems: View {
   var categorie: Categorie
 
@@ -230,7 +230,7 @@ struct ListeItems: View {
 
 SwiftData comprendra qu'il doit supprimer un item de la base de données.
 
-```swift title="Fichier ListeItems.swift"
+```swift title="ListeItems.swift"
 Button(
   role: .destructive,
   action: {
@@ -454,7 +454,7 @@ Notez que si la liste avait été tirée d'une base de données SwiftData, il n'
 
 Toutefois, passer une fonction en paramètre pour modifier la liste demeure une bonne pratique puisque ça permet de garder la vue enfant indépendante de la source des données qui pourrait être, par exemple, un tableau en mémoire, une base de données, un appel réseau. La logique métier se trouve centralisée dans la vue parent, ce permet une séparation propre entre l'interface et la logique.
 
-```swift title="Fichier ContentView.swift"
+```swift title="ContentView.swift"
 struct ContentView: View {
 
   @State private var items: [Item] = [
@@ -486,7 +486,7 @@ struct ContentView: View {
 }
 ```
 
-```swift title="Fichier UnItem.swift"
+```swift title="UnItem.swift"
 struct UnItem: View {
   let item: Item
   let onDelete: () -> Void   // ce code est défini dans la vue parent
@@ -551,7 +551,7 @@ Si le `confirmationDialog` mène à une suppression, une fois la suppression ré
 
 Remarquez qu'ici encore, le `confirmationDialog` a été attaché directement au bouton pour qu'il apparaisse vis-à-vis ce dernier.
 
-```swift title="Fichier DetailsItem.swift"
+```swift title="DetailsItem.swift"
 struct DetailsItem: View {
   let item: Item
   let onDelete: () -> Void   // ce code est défini dans la vue parent
