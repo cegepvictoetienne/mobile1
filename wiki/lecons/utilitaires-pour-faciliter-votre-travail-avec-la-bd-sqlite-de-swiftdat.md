@@ -84,29 +84,29 @@ def main():
     fichiers = []
 
     for root, dirs, files in os.walk(DOSSIER_SOURCE):
-         for file in files:
+        for file in files:
             if file.startswith(DEBUT_FICHIER):
                 fichiers.append(os.path.join(root, file))
 
     if len(fichiers) > 0:
-         print("Fichiers trouvés :")
+        print("Fichiers trouvés :")
 
         try:
-             for index, fichier in enumerate(fichiers):
-                 print(f'[{index + 1}] {fichier}')
-                 shutil.copy(fichier, DOSSIER_CIBLE + '/' + nom_unique(os.path.basename(fichier)))
-                 print('Copie réussie!')
+            for index, fichier in enumerate(fichiers):
+                print(f'[{index + 1}] {fichier}')
+                shutil.copy(fichier, DOSSIER_CIBLE + '/' + nom_unique(os.path.basename(fichier)))
+                print('Copie réussie!')
 
-             print("***")
-             print(f"Les fichiers ont été copiés dans le dossier {DOSSIER_CIBLE}.")
-             print("***")
+            print("***")
+            print(f"Les fichiers ont été copiés dans le dossier {DOSSIER_CIBLE}.")
+            print("***")
 
-         except Exception as e:
-             print(f"Un problème a été rencontré lors de la copie du fichier : {e}")
+        except Exception as e:
+            print(f"Un problème a été rencontré lors de la copie du fichier : {e}")
     else:
-         print("***")
-         print("Aucun fichier trouvé.")
-         print("***")
+        print("***")
+        print("Aucun fichier trouvé.")
+        print("***")
 
 if __name__ == "__main__":
     main()
@@ -162,22 +162,22 @@ def main():
 
     for root, dirs, files in os.walk(DOSSIER_SOURCE):
         for file in files:
-             if file.startswith(DEBUT_FICHIER):
-                 fichiers.append(os.path.join(root, file))
+            if file.startswith(DEBUT_FICHIER):
+                fichiers.append(os.path.join(root, file))
 
     if len(fichiers) > 0:
         try:
-             for index, fichier in enumerate(fichiers):
-                 print(f'[{index + 1}] {fichier}')
-                 os.remove(fichier)
-                 print('* Suppression réussie! *')
+            for index, fichier in enumerate(fichiers):
+                print(f'[{index + 1}] {fichier}')
+                os.remove(fichier)
+                print('* Suppression réussie! *')
 
-         except Exception as e:
+        except Exception as e:
             print(f"Un problème a été rencontré lors de la suppression du fichier : {e}")
     else:
-         print("***")
-         print("Aucun fichier trouvé.")
-         print("***")
+        print("***")
+        print("Aucun fichier trouvé.")
+        print("***")
 
 if __name__ == "__main__":
     main()

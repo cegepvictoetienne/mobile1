@@ -48,23 +48,13 @@ guard let itemsJSON = try? JSONEncoder().encode(items) else {
 
 Remarquez le point d'interrogation qui suit le `try`. Il permet de gérer le cas où l'encodage échouerait. Grâce au point d'interrogation, un problème d'encodage initialisera la variable itemsJSON à `nil` au lieu de propager l'erreur.
 
-Si l'information encodée en JSON est passée à un service Web écrit en PHP, il recevra les données sous cette forme :
+Si l'information encodée en JSON est passée à un service Web écrit en Python avec Flask, `request.get_json()` y retournera une liste de dictionnaires :
 
 ```text title="Données reçues"
-Array
-(
-    [0] => stdClass Object
-        (
-            [code] => 000A1
-            [titre] => Item 1
-        )
-
-    [1] => stdClass Object
-        (
-            [code] => 000A2
-            [titre] => Item 2
-        )
-)
+[
+    {'code': '000A1', 'titre': 'Item 1'},
+    {'code': '000A2', 'titre': 'Item 2'}
+]
 ```
 
 ### Décoder du JSON

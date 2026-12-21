@@ -86,9 +86,9 @@ struct AutreVue: View {
 }
 ```
 
-### Source
+??? info "Pour plus d'information"
 
-1. « sizeLimitExceededNotification ». Apple. <https://developer.apple.com/documentation/foundation/userdefaults/1617187-sizelimitexceedednotification>
+    « sizeLimitExceededNotification ». Apple. <https://developer.apple.com/documentation/foundation/userdefaults/1617187-sizelimitexceedednotification>
 
 ## Où sont enregistrées les préférences utilisateur?
 
@@ -114,11 +114,9 @@ Néanmoins, une fois le fichier localisé, il est intéressanat de l'ouvrir dans
 
 ![plist ouvert dans Xcode](images/Xcode-monprojet-plist.png)
 
-### Source
-
-1. « UserDefaults ». Apple. <https://developer.apple.com/documentation/foundation/userdefaults>
-
 ??? info "Pour plus d'information"
+
+    « UserDefaults ». Apple. <https://developer.apple.com/documentation/foundation/userdefaults>
 
     « Change macOS user preferences via command line ». pawelgrzybek.com. <https://pawelgrzybek.com/change-macos-user-preferences-via-command-line/>
 

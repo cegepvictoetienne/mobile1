@@ -54,7 +54,7 @@ Au moment d'écrire ces lignes, la version gratuite de Parse permettait 1 000 00
 
 ## Service Web pour synchroniser les données
 
-Je vous démontre ici comment écrire un service Web en PHP qui interagit avec une base de données MySQL afin de recopier des données locales dans une base de données distante.
+Je vous démontre ici comment écrire un service Web en Python, avec [Flask](https://flask.palletsprojects.com/), qui interagit avec une base de données MySQL afin de recopier des données locales dans une base de données distante.
 
 Ce service peut être utilisé avec une application mobile pour iOS ou pour Android de même qu'avec tout autre type d'application qui utilise des données locales.
 
@@ -81,7 +81,7 @@ Pour effectuer la copie des données locales, il faut que l'application mobile a
 
 Pendant la phase de développement de votre application, le service Web peut tourner localement. Vous aurez besoin d'un serveur HTTP et d'un serveur de bases de données.
 
-Ces serveurs peuvent être installés sur votre ordinateur à l'aide d'un environnement de développement Web.
+Ces serveurs peuvent être installés sur votre ordinateur à l'aide des [services Docker du cours](../complements/docker-services.md).
 
 Quand vous aurez terminé le développement et la phase de tests de votre service Web, vous pourrez le mettre en ligne chez un hébergeur, comme vous le feriez pour un site Web.
 
@@ -93,31 +93,32 @@ L'application mobile doit fournir au service Web une représentation JSON des do
 
 De son côté, le service Web recevra ces données et il s'en servira dans son traitement.
 
-Il remplira un tableau associatif avec les informations qu'il souhaite fournir en retour à l'application mobile.
+Il remplira un dictionnaire avec les informations qu'il souhaite fournir en retour à l'application mobile.
 
-À la fin du traitement, le service convertira ce tableau au format JSON puis il fera un `echo` de cette valeur. C'est ce `echo` qui sera la valeur de retour du service Web.
+À la fin du traitement, le service convertira ce dictionnaire au format JSON à l'aide de `jsonify()`. C'est le `return` de la fonction qui déterminera la valeur de retour du service Web.
 
 L'application mobile pourra lire l'information retournée et réagir en conséquence.
 
-```php title="monservice/synchro-clients.php"
+```python title="app/app.py"
 ...
-$tableauRetour = [...];
+app.json.ensure_ascii = False   # conserve les caractères accentués
 
-// Retrouve les données envoyées par l'application mobile.
- $jsonBrut = file_get_contents('php://input');   // $_POST ne fonctionne que pour les Content-Type application/x-www-form-urlencoded ou multipart/form-data
 
- if ($jsonBrut == null) {
-    $tableauRetour['erreurs'][] = ['code' => 5, 'message' => "Aucune donnée locale à synchroniser n'a été reçue."];
- }
-else {
-    $donnees = json_decode($jsonBrut);
-    ...
-    $tableauRetour ...;
-}
+@app.route("/synchro-clients", methods=["POST"])
+def synchro_clients():
+    retour = {"erreurs": [], ...}
 
-// Retourne les informations à l'application mobile.
- // Remarquez que les paramètres JSON_PRETTY_PRINT, JSON_UNESCAPED_UNICODE et JSON_UNESCAPED_SLASHES assurent les caractères spéciaux seront correctement encodés.
-echo json_encode($tableauRetour, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    # Retrouve les données envoyées par l'application mobile.
+    # Avec silent=True, on obtient None si les données sont absentes ou si le JSON n'est pas valide.
+    donnees = request.get_json(silent=True)
+
+    if donnees is None:
+        retour["erreurs"].append({"code": 5, "message": "Aucune donnée locale à synchroniser n'a été reçue."})
+    else:
+        ...
+
+    # Retourne les informations à l'application mobile.
+    return jsonify(retour)
 ```
 
 ### Sécurité et autorisations
@@ -132,43 +133,50 @@ Les concepts de l'authentifications auprès d'un service Web sont expliqués dan
 
 Le service Web doit réussir à se brancher à la base de données.
 
-En cas d'erreur, il se chargera d'initialiser un élément du tableau associatif afin de laisser savoir qu'il y a eu un problème.
+En cas d'erreur, il se chargera d'initialiser un élément du dictionnaire afin de laisser savoir qu'il y a eu un problème.
 
-Important : les informations d'authentification pour la BD ne doivent pas être inscrites dans un fichier situé à la racine du site Web ni dans un sous-dossier.   
-  
-Je vous propose de les placer dans un dossier placé directement à la racine de votre dossier personnel chez votre hébergeur, donc en dehors de la racine du service Web.
+Important : les informations d'authentification pour la BD ne doivent pas être inscrites dans le code du service Web ni être ajoutées à Git.
 
-```php title="/safe-config/monservice-config.inc (safe-config doit être hors de la racine Web)"
-<?php
-  return [
-    'serveurBD' => '127.0.0.1',
-    'nomBD' => 'mabd',
-    'usagerBD' => 'usagerbd',
-    'motDePasseBD' => 'motdepasseenclair'
-];
+Je vous propose de les placer dans le fichier `.env` des [services Docker du cours](../complements/docker-services.md). Le fichier `docker-compose.yml` les transmet au service Web sous forme de variables d'environnement (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` et `DB_PASSWORD`).
+
+```text title=".env (ne doit pas être ajouté à Git)"
+MYSQL_DATABASE=mabd
+MYSQL_USER=usagerbd
+MYSQL_PASSWORD=motdepasseenclair
 ```
 
-```php title="monservice/synchro-clients.php (PHP 8.x)"
-$dossierRacine = dirname(__FILE__, 2);   // ajuster selon le niveau de hiérarchie du fichier actuel
-$config = require "$dossierRacine/safe-config/monservice-config.inc";
+```python title="app/app.py"
+import os
 
-$serveurBD = $config['serveurBD'];
-$nomBD = $config['nomBD'];
-$usagerBD = $config['usagerBD'];
-$motDePasseBD = $config['motDePasseBD'];
-// Branchement à la base de données.
-$continuer = false;
-try {
-    $mysqli = new mysqli($serveurBD, $usagerBD, $motDePasseBD, $nomBD);
-    $mysqli->set_charset("utf8mb4");
-    $continuer = true;
+import pymysql
+...
+
+
+def get_connection():
+    return pymysql.connect(
+        host=os.environ["DB_HOST"],
+        port=int(os.environ.get("DB_PORT", 3306)),
+        user=os.environ["DB_USER"],
+        password=os.environ["DB_PASSWORD"],
+        database=os.environ["DB_NAME"],
+        charset="utf8mb4",
+        cursorclass=pymysql.cursors.DictCursor,   # chaque enregistrement sera un dictionnaire
+        autocommit=True,
+    )
+
+
+@app.route("/synchro-clients", methods=["POST"])
+def synchro_clients():
     ...
-} catch (Exception $e) {
-    $tableauRetour['erreurs'][] = ['code' => 2, 'message' => "Échec lors de la connexion à la base de données."];
-}
-if ($continuer) {
-    ...
-}
+    # Branchement à la base de données.
+    try:
+        conn = get_connection()
+    except pymysql.MySQLError:
+        retour["erreurs"].append({"code": 2, "message": "Échec lors de la connexion à la base de données."})
+        return jsonify(retour)
+
+    with conn:   # la connexion sera fermée automatiquement à la fin du bloc
+        ...
 ```
 
 ### Comparer les enregistrements des BD locale et distante
@@ -229,420 +237,228 @@ Je vous propose ici une première version du service Web que vous pouvez adapter
 
 Cette version est perfectible et se veut un simple départ pour éviter de tout construire à partir de zéro.
 
-```php title="monservice/synchro-clients.php (PHP 8.x)"
-<?php
+```python title="app/app.py"
+"""
+Synchronisation à sens unique des données locales vers MySQL.
 
-/**
- * Synchronisation à sens unique des données locales vers MySQL.
- *
- * L'application qui consomme ce service Web doit fournir des données par POST au format :
- * [
- *     {"uuid": "...", "prenom": "...", "nomfamille": "..."},
- *     {"uuid": "...", "prenom": "...", "nomfamille": "..."}
- * ]
- *
- * @author Christiane Lagacé <christianelagace.com>
- *
- * @return String chaîne JSON au format :
- * {
- *     "erreurs" : [
- *         {"code" : 99, "message" : "..."},
- *         {"code" : 99, "uuid" : "...", "message" : "..."}
- *     ],
- *     "ajouts" : ["UUID1", "UUID2", ...],
- *     "modifications" : ["UUID3", "UUID4", ...],
- *     "suppressions" : ["UUID5", "UUID6", ...],
- *     "jwt" : "..."
- * }
- *
- * Codes d'erreurs :  1 : Accès refusé.
- *                    2 : Échec lors de la connexion à la base de données.
- *                    3 : Un problème empêche de vérifier les informations d'authentification.
- *                    4 : Les informations d'authentification ne sont pas valides ou le jeton est expiré.
-  *                    5 : Aucune donnée locale à synchroniser n'a été reçue.
- *                    6 : Il n'est pas possible de synchroniser les ajouts et les modifications.
- *                    7 : Il n'est pas possible de vérifier s'il y a des enregistrements à supprimer dans la base de données distante.
- *                    8 : L'ajout d'un enregistrement a échoué.
- *                    9 : La mise à jour d'un enregistrement a échoué.
- *                   10 : La suppression d'un enregistrement a échoué.
- */
-$dossierRacine = dirname(__FILE__, 2);   // ajuster selon le niveau de hiérarchie du fichier actuel
-// Le dossier du fichier journal (log) doit exister au même niveau que le dossier du service Web.
-define('LOG_FILE', $dossierRacineServeur . DIRECTORY_SEPARATOR . 'log' . DIRECTORY_SEPARATOR . 'apifactures.log');
-$config = require "$dossierRacine/safe-config/monservice-config.inc";
-$serveurBD = $config['serveurBD'];
-$nomBD = $config['nomBD'];
-$usagerBD = $config['usagerBD'];
-$motDePasseBD = $config['motDePasseBD'];
-$messageAccesRefuse = "Accès refusé.";
-$codeAccesRefuse = 1;
-$messageErreurConnexion = "Échec lors de la connexion à la base de données.";
-$codeErreurConnexion = 2;
-$messageErreurVerifierAuthentification = "Un problème empêche de vérifier les informations d'authentification.";
-$codeErreurVerifierAuthentification = 3;
+L'application qui consomme ce service Web doit fournir des données par POST au format :
+[
+    {"uuid": "...", "prenom": "...", "nomfamille": "..."},
+    {"uuid": "...", "prenom": "...", "nomfamille": "..."}
+]
 
-$messageErreurInformationsAuthentification = "Les informations d'authentification ne sont pas valides ou le jeton est expiré.";
-$codeErreurInformationsAuthentification = 4;
-
-$messageErreurPost = "Aucune donnée locale à synchroniser n'a été reçue.";
-$codeErreurPost = 5;
-
-$messageErreurSynchroAjout = "Il n'est pas possible de synchroniser les ajouts et les modifications.";
-$codeErreurSynchroAjout = 6;
-
-$messageErreurSynchroSuppression = "Il n'est pas possible de vérifier s'il y a des enregistrements à supprimer dans la base de données distante.";
-$codeErreurSynchroSuppression = 7;
-
-$messageErreurAjout = "L'ajout d'un enregistrement a échoué.";
-$codeErreurAjout = 8;
-
-$messageErreurMiseAJour = "La mise à jour d'un enregistrement a échoué.";
-$codeErreurMiseAJour = 9;
-
-$messageErreurSuppression = "La suppression d'un enregistrement a échoué.";
-$codeErreurSuppression = 10;
-
-$tableauRetour = [
-    'erreurs' => [],
-    'ajouts' => [],
-    'modifications' => [],
-    'suppressions' => [],
-    'jwt' => ''
- ];
-
-// Branchement à la base de données
-// *****************************************************************
-try {
-    $mysqli = new mysqli($serveurBD, $usagerBD, $motDePasseBD, $nomBD);
-    $mysqli->set_charset("utf8mb4");
-    $continuer = true;
-} catch (Exception $e) {
-    $continuer = false;
-    log_error($messageErreurConnexion);
-    $tableauRetour['erreurs'][] = ['code' => $codeErreurConnexion,'message' => $messageErreurConnexion];
+Le service retourne une chaîne JSON au format :
+{
+    "erreurs" : [
+        {"code" : 99, "message" : "..."},
+        {"code" : 99, "uuid" : "...", "message" : "..."}
+    ],
+    "ajouts" : ["UUID1", "UUID2", ...],
+    "modifications" : ["UUID3", "UUID4", ...],
+    "suppressions" : ["UUID5", "UUID6", ...],
+    "jwt" : "..."
 }
 
-if ($continuer) {
+Les codes d'erreurs sont décrits dans le dictionnaire MESSAGES_ERREUR.
 
-     // Récupération des données envoyées par l'application mobile
-    // *****************************************************************
-     $jsonBrut = file_get_contents('php://input'); // $_POST ne fonctionne que pour les Content-Type application/x-www-form-urlencoded ou multipart/form-data
+Adapté en Python à partir du service Web PHP de Christiane Lagacé <christianelagace.com>
+"""
+import logging
+import os
+from pathlib import Path
 
-    if ($jsonBrut == null) {
-         log_error($messageErreurPost);
-         $tableauRetour['erreurs'][] = ['code' => $codeErreurPost, 'message' => $messageErreurPost];
-     }
-     else {
-        $clientsSqlite = json_decode($jsonBrut);   // liste des clients dans la BD SQLite
+import pymysql
+from flask import Flask, jsonify, request
 
-        //log_info("Données reçues :");
-        //log_info($clientsSqlite);
+ERREUR_ACCES_REFUSE = 1
+ERREUR_CONNEXION = 2
+ERREUR_VERIFIER_AUTHENTIFICATION = 3
+ERREUR_INFORMATIONS_AUTHENTIFICATION = 4
+ERREUR_POST = 5
+ERREUR_SYNCHRO_AJOUT = 6
+ERREUR_SYNCHRO_SUPPRESSION = 7
+ERREUR_AJOUT = 8
+ERREUR_MISE_A_JOUR = 9
+ERREUR_SUPPRESSION = 10
 
-        // Vérification des droits
-        // *****************************************************************
-        // ...
-        $tableauRetour['jwt'] = "...";
-
-         // Recherche des enregistrements à supprimer
-        // *****************************************************************
-        $requete = "SELECT uuid, nomfamille, prenom FROM clients";
-
-        try {
-            $resultat = $mysqli->query($requete);
-
-            if ($mysqli->affected_rows > 0) {
-                 while ($enreg = $resultat->fetch_row()) {
-                    // L'enregistrement n'est pas dans SQLite : on le supprime.
-                    // *****************************************************************
-                    if (!presentDansTableauDObjets($enreg[0], $clientsSqlite, 'uuid')) {
-                        if (suppressionClient($enreg[0], $enreg[1], $enreg[2])) {
-                            $tableauRetour['suppressions'][] = $enreg[0];
-                        }
-                    }
-                }
-            }
-
-             $resultat->free();
-
-        } catch (Exception $e) {
-            log_error("$messageErreurSynchroSuppression - $mysqli->error");
-            $tableauRetour['erreurs'][] = ['code' => $codeErreurSynchroSuppression, 'message' => $messageErreurSynchroSuppression];
-        }
-
-        // Recherche des enregistrements à ajouter ou à modifier
-         // *****************************************************************
-         $requete = "SELECT prenom, nomfamille FROM clients WHERE uuid = ?";
-
-        try {
-            $stmt = $mysqli->prepare($requete);
-
-            foreach($clientsSqlite as $clientSqlite) {
-                 $stmt->bind_param('s', $clientSqlite->uuid);
-                 $stmt->execute();
-                 $stmt->store_result();
-
-                 if ($stmt->errno != 0) {
-                     log_error("$messageErreurSynchroAjout - uuid: $clientSqlite->uuid - nom: $clientSqlite->nomfamille - prenom: $clientSqlite->prenom - stmt->error");
-                     $tableauRetour['erreurs'][] = ['code' => $codeErreurSynchroAjout, 'uuid' => $clientSqlite->uuid, 'message' => $messageErreurSynchroAjout];
-                 }
-                 else {
-                     // L'enregistrement existait dans la BD distante.
-                     // *****************************************************************
-                     if ($stmt->num_rows > 0) {
-                         $stmt->bind_result($prenom, $nomfamille);
-                          $stmt->fetch();
-
-                         // L'enregistrement est différent : on fait la mise à jour.
-                         // *****************************************************************
-                         if ($prenom != $clientSqlite->prenom || $nomfamille != $clientSqlite->nomfamille) {
-                             if (miseAJourClient($clientSqlite->uuid, $clientSqlite->prenom, $clientSqlite->nomfamille)) {
-                                 $tableauRetour['modifications'][] = $clientSqlite->uuid;
-                             }
-                         }
-                     }
-                     else {
-                         // L'enregistrement n'existait pas : on l'ajoute.
-                         // *****************************************************************
-                         if (ajoutClient($clientSqlite->uuid, $clientSqlite->prenom, $clientSqlite->nomfamille)) {
-                             $tableauRetour['ajouts'][] = $clientSqlite->uuid;
-                         }
-                     }
-                 }
-            }
-
-            $stmt->close();
-
-        } catch (Exception $e) {
-             log_error("$messageErreurSynchroAjout - $mysqli->error");
-             $tableauRetour['erreurs'][] = ['code' => $codeErreurSynchroAjout, 'message' => $messageErreurSynchroAjout];
-        }
-    }
+MESSAGES_ERREUR = {
+    ERREUR_ACCES_REFUSE: "Accès refusé.",
+    ERREUR_CONNEXION: "Échec lors de la connexion à la base de données.",
+    ERREUR_VERIFIER_AUTHENTIFICATION: "Un problème empêche de vérifier les informations d'authentification.",
+    ERREUR_INFORMATIONS_AUTHENTIFICATION: "Les informations d'authentification ne sont pas valides ou le jeton est expiré.",
+    ERREUR_POST: "Aucune donnée locale à synchroniser n'a été reçue.",
+    ERREUR_SYNCHRO_AJOUT: "Il n'est pas possible de synchroniser les ajouts et les modifications.",
+    ERREUR_SYNCHRO_SUPPRESSION: "Il n'est pas possible de vérifier s'il y a des enregistrements à supprimer dans la base de données distante.",
+    ERREUR_AJOUT: "L'ajout d'un enregistrement a échoué.",
+    ERREUR_MISE_A_JOUR: "La mise à jour d'un enregistrement a échoué.",
+    ERREUR_SUPPRESSION: "La suppression d'un enregistrement a échoué.",
 }
 
-//log_info("Informations retournées :");
-//log_info($tableauRetour);
+app = Flask(__name__)
+app.json.ensure_ascii = False   # conserve les caractères accentués
+app.json.sort_keys = False      # conserve l'ordre des clés
 
-// Retour des informations à l'application mobile
-// *****************************************************************
-// Remarquez que les paramètres JSON_PRETTY_PRINT, JSON_UNESCAPED_UNICODE et JSON_UNESCAPED_SLASHES assurent les caractères spéciaux seront correctement encodés.
-echo json_encode($tableauRetour, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+# Fichier journal (log)
+# *****************************************************************
+FICHIER_JOURNAL = Path(__file__).parent / "log" / "monservice.log"
+FICHIER_JOURNAL.parent.mkdir(exist_ok=True)
+journal = logging.FileHandler(FICHIER_JOURNAL, encoding="utf-8")
+journal.setFormatter(logging.Formatter("%(asctime)s - %(levelname)s: %(message)s"))
+app.logger.addHandler(journal)
+app.logger.setLevel(logging.INFO)
 
-/**
- * Met à jour le client dans la BD distante selon son UUID.
- *
- * @param String $uuid       Identifiant unique universel du client.
- * @param String $prenom     Prénom à enregistrer.
- * @param String $nomfamille Nom de famille à enregistrer.
- *
- * @author Christiane Lagacé <christianelagace.com>
- *
- * @return bool True si l'opération a réussi.
- *
- */
-function miseAJourClient($uuid, $prenom, $nomfamille) {
-    global $mysqli;
-    global $messageErreurMiseAJour;
-    global $codeErreurMiseAJour;
-    global $tableauRetour;
-    $retour = false;
 
-    $requete = "UPDATE clients SET prenom = ?, nomfamille = ? WHERE uuid = ?";
+def get_connection():
+    """Ouvre une connexion à la base de données."""
+    return pymysql.connect(
+        host=os.environ["DB_HOST"],
+        port=int(os.environ.get("DB_PORT", 3306)),
+        user=os.environ["DB_USER"],
+        password=os.environ["DB_PASSWORD"],
+        database=os.environ["DB_NAME"],
+        charset="utf8mb4",
+        cursorclass=pymysql.cursors.DictCursor,
+        autocommit=True,   # sans quoi il faudrait appeler conn.commit() après chaque modification
+    )
 
-    try {
-        $stmt = $mysqli->prepare($requete);
-        $stmt->bind_param('sss', $prenom, $nomfamille, $uuid);
-        $stmt->execute();
 
-        if (0 == $stmt->errno) {
-            $retour = true;
-        }
-        else {
-            log_error("$messageErreurMiseAJour - uuid: $uuid - nom: $nomfamille - prenom: $prenom - $stmt->error");
-            $tableauRetour['erreurs'][] = ['code' => $codeErreurMiseAJour, 'uuid' => $uuid, 'message' => $messageErreurMiseAJour];
-        }
-
-        $stmt->close();
-
-    } catch (Exception $e) {
-        log_error("$messageErreurMiseAJour - uuid: $uuid - nom: $nomfamille - prenom: $prenom - $mysqli->error");
-        $tableauRetour['erreurs'][] = ['code' => $codeErreurMiseAJour, 'uuid' => $uuid, 'message' => $messageErreurMiseAJour];
-    } catch (Error $e) {
-        log_error("$messageErreurMiseAJour - uuid: $uuid - nom: $nomfamille - prenom: $prenom - " . $e->getMessage());
-        $tableauRetour['erreurs'][] = ['code' => $codeErreurMiseAJour, 'uuid' => $uuid, 'message' => $messageErreurMiseAJour];
+@app.route("/synchro-clients", methods=["POST"])
+def synchro_clients():
+    retour = {
+        "erreurs": [],
+        "ajouts": [],
+        "modifications": [],
+        "suppressions": [],
+        "jwt": "",
     }
 
-    return $retour;
-}
+    # Branchement à la base de données
+    # *****************************************************************
+    try:
+        conn = get_connection()
+    except pymysql.MySQLError as e:
+        ajouter_erreur(retour, ERREUR_CONNEXION, e)
+        return jsonify(retour)
 
- /**
- * Ajoute un client dans la BD distante.
- *
- * @param String $uuid       Identifiant unique universel à enregistrer.
- * @param String $prenom     Prénom à enregistrer.
- * @param String $nomfamille Nom de famille à enregistrer.
- *
- * @author Christiane Lagacé <christianelagace.com>
- *
- * @return bool True si l'opération a réussi.
- *
- */
-function ajoutClient($uuid, $prenom, $nomfamille) {
-    global $mysqli;
-    global $messageErreurAjout;
-    global $codeErreurAjout;
-    global $tableauRetour;
-    $retour = false;
+    with conn:   # la connexion sera fermée automatiquement à la fin du bloc
 
-    $requete = "INSERT INTO clients (uuid, prenom, nomfamille) VALUES (?, ?, ?)";
+        # Récupération des données envoyées par l'application mobile
+        # *****************************************************************
+        # Avec silent=True, on obtient None si les données sont absentes ou si le JSON n'est pas valide.
+        clients_sqlite = request.get_json(silent=True)   # liste des clients dans la BD SQLite
 
-    try {
-        $stmt = $mysqli->prepare($requete);
-        $stmt->bind_param('sss', $uuid, $prenom, $nomfamille);
-        $stmt->execute();
+        if not isinstance(clients_sqlite, list):
+            ajouter_erreur(retour, ERREUR_POST)
+            return jsonify(retour)
 
-        if (0 == $stmt->errno) {
-            $retour = true;
-        }
-        else {
-            log_error("$messageErreurAjout - uuid: $uuid - nom: $nomfamille - prenom: $prenom - $stmt->error");
-            $tableauRetour['erreurs'][] = ['code' => $codeErreurAjout, 'uuid' => $uuid, 'message' => $messageErreurAjout];
-        }
+        # app.logger.info("Données reçues : %s", clients_sqlite)
 
-        $stmt->close();
+        # Vérification des droits
+        # *****************************************************************
+        # ...
+        retour["jwt"] = "..."
 
-    } catch (Exception $e) {
-        log_error("$messageErreurAjout - uuid: $uuid - nom: $nomfamille - prenom: $prenom - $mysqli->error");
-        $tableauRetour['erreurs'][] = ['code' => $codeErreurAjout, 'uuid' => $uuid, 'message' => $messageErreurAjout];
-    } catch (Error $e) {
-        log_error("$messageErreurAjout - uuid: $uuid - nom: $nomfamille - prenom: $prenom - " . $e->getMessage());
-        $tableauRetour['erreurs'][] = ['code' => $codeErreurAjout, 'uuid' => $uuid, 'message' => $messageErreurAjout];
-    }
+        supprimer_clients_absents(conn, clients_sqlite, retour)
+        ajouter_ou_modifier_clients(conn, clients_sqlite, retour)
 
-    return $retour;
-}
+    # app.logger.info("Informations retournées : %s", retour)
 
- /**
- * Supprime un client de la BD distante selon son UUID.
- *
- * @param String $uuid       Identifiant unique universel du client.
- * @param String $nomfamille Nom de famille du client.
- * @param String $prenom     Prénom du client.
- *
- * @author Christiane Lagacé <christianelagace.com>
- *
- * @return bool True si l'opération a réussi.
- *
- */
- function suppressionClient($uuid, $nomfamille, $prenom) {
-    global $mysqli;
-     global $messageErreurSuppression;
-    global $codeErreurSuppression;
-    global $tableauRetour;
-    $retour = false;
+    # Retour des informations à l'application mobile
+    # *****************************************************************
+    return jsonify(retour)
 
-    $requete = "DELETE FROM clients WHERE uuid = ?";
 
-    try {
-        $stmt = $mysqli->prepare($requete);
-        $stmt->bind_param('s', $uuid);
-        $stmt->execute();
+def supprimer_clients_absents(conn, clients_sqlite, retour):
+    """Supprime de la BD distante les clients qui ne sont plus dans la BD locale."""
+    uuids_sqlite = {client["uuid"] for client in clients_sqlite}
 
-        if (0 == $stmt->errno) {
-            $retour = true;
-        }
-        else {
-            log_error("$messageErreurSuppression - uuid: $uuid - nom: $nomfamille - prenom: $prenom - $stmt->error");
-            $tableauRetour['erreurs'][] = ['code' => $codeErreurSuppression, 'uuid' => $uuid, 'message' => $messageErreurSuppression];
-        }
+    try:
+        with conn.cursor() as cur:
+            cur.execute("SELECT uuid, nomfamille, prenom FROM clients")
+            clients_distants = cur.fetchall()
+    except pymysql.MySQLError as e:
+        ajouter_erreur(retour, ERREUR_SYNCHRO_SUPPRESSION, e)
+        return
 
-        $stmt->close();
+    for client in clients_distants:
+        # L'enregistrement n'est pas dans SQLite : on le supprime.
+        if client["uuid"] not in uuids_sqlite:
+            if suppression_client(conn, client, retour):
+                retour["suppressions"].append(client["uuid"])
 
-    } catch (Exception $e) {
-        log_error("$messageErreurSuppression - uuid: $uuid - nom: $nomfamille - prenom: $prenom - $mysqli->error");
-        $tableauRetour['erreurs'][] = ['code' => $codeErreurSuppression, 'uuid' => $uuid, 'message' => $messageErreurSuppression];
-    } catch (Error $e) {
-        log_error("$messageErreurSuppression - uuid: $uuid - nom: $nomfamille - prenom: $prenom - " . $e->getMessage());
-        $tableauRetour['erreurs'][] = ['code' => $codeErreurSuppression, 'uuid' => $uuid, 'message' => $messageErreurSuppression];
-    }
 
-    return $retour;
-}
+def ajouter_ou_modifier_clients(conn, clients_sqlite, retour):
+    """Ajoute ou met à jour, dans la BD distante, les clients de la BD locale."""
+    for client in clients_sqlite:
+        try:
+            with conn.cursor() as cur:
+                cur.execute("SELECT prenom, nomfamille FROM clients WHERE uuid = %s", (client["uuid"],))
+                client_distant = cur.fetchone()   # None si l'enregistrement n'existe pas
+        except pymysql.MySQLError as e:
+            ajouter_erreur(retour, ERREUR_SYNCHRO_AJOUT, e, client)
+            continue
 
- /**
- * Recherche une valeur dans un tableau d'objets.
- *
- * @param mixed $valeur Valeur recherchée.
- * @param array $tableau Tableau d'objets dans lequel on effectue la recherche.
- * @param string $champ Nom du champ dans lequel on recherche la valeur.
- *
- * @author Christiane Lagacé <christianelagace.com>
- *
- * @return bool True si la valeur a été trouvée.
- *
- */
-function presentDansTableauDObjets($valeur, $tableau, $champ) {
-    $retour = false;
+        if client_distant is None:
+            # L'enregistrement n'existait pas : on l'ajoute.
+            if ajout_client(conn, client, retour):
+                retour["ajouts"].append(client["uuid"])
+        elif (client_distant["prenom"] != client["prenom"]
+              or client_distant["nomfamille"] != client["nomfamille"]):
+            # L'enregistrement est différent : on fait la mise à jour.
+            if mise_a_jour_client(conn, client, retour):
+                retour["modifications"].append(client["uuid"])
 
-     foreach($tableau as $objet) {
-        if ($objet->$champ == $valeur) {
-            $retour = true;
-            break;
-        }
-    }
 
-     return $retour;
-}
+def ajout_client(conn, client, retour):
+    """Ajoute un client dans la BD distante. Retourne True si l'opération a réussi."""
+    requete = "INSERT INTO clients (uuid, prenom, nomfamille) VALUES (%s, %s, %s)"
+    valeurs = (client["uuid"], client["prenom"], client["nomfamille"])
+    return executer(conn, requete, valeurs, ERREUR_AJOUT, client, retour)
 
-/**
- * Enregistre la date suivie d'un message d'information dans le fichier journal.
- *
- * Suppositions critiques : Le chemin complet du fichier dont le nom et le chemin sont dans la constante LOG_FILE doit exister (le fichier sera créé s'il n'existe pas).
- * Les droits sur ce fichier et/ou son dossier doivent permettre au serveur Web de lire et d'écrire dans ce fichier.
- *
- * @param String $message Message à inscrire dans le journal.
- *
- * @author Christiane Lagacé <christianelagace.com>
- *
- */
-function log_info($message) {
-    if (is_array($message) || is_object($message)) {
-        $message = print_r($message, true);
-    }
 
-     if (defined('LOG_FILE')) {
-        error_log(date("F j, Y, g:i a") . " - Information: $message" . PHP_EOL, 3, LOG_FILE);
-    }
-    else {
-        error_log(date("F j, Y, g:i a") . " - Information: $message". PHP_EOL);
-    }
-}
+def mise_a_jour_client(conn, client, retour):
+    """Met à jour un client selon son UUID. Retourne True si l'opération a réussi."""
+    requete = "UPDATE clients SET prenom = %s, nomfamille = %s WHERE uuid = %s"
+    valeurs = (client["prenom"], client["nomfamille"], client["uuid"])
+    return executer(conn, requete, valeurs, ERREUR_MISE_A_JOUR, client, retour)
 
- /**
- * Enregistre la date suivie d'un message d'erreur dans le fichier journal.
- *
- * Suppositions critiques : Le chemin complet du fichier dont le nom et le chemin sont dans la constante LOG_FILE doit exister (le fichier sera créé s'il n'existe pas).
- * Les droits sur ce fichier et/ou son dossier doivent permettre au serveur Web de lire et d'écrire dans ce fichier.
- *
- * @param String $message Message à inscrire dans le journal.
- *
- * @author Christiane Lagacé <christianelagace.com>
- *
- */
-function log_error($message) {
-    if (is_array($message) || is_object($message)) {
-        $message = print_r($message, true);
-    }
 
-     if (defined('LOG_FILE')) {
-        error_log(date("F j, Y, g:i a") . " - Erreur: $message" . PHP_EOL, 3, LOG_FILE);
-    }
-    else {
-        error_log(date("F j, Y, g:i a") . " - Erreur: $message". PHP_EOL);
-    }
-}
+def suppression_client(conn, client, retour):
+    """Supprime un client selon son UUID. Retourne True si l'opération a réussi."""
+    requete = "DELETE FROM clients WHERE uuid = %s"
+    return executer(conn, requete, (client["uuid"],), ERREUR_SUPPRESSION, client, retour)
 
-$dossierRacine = dirname(__FILE__, 2);   // ajuster selon le niveau de hiérarchie du fichier actuel
-$config = require "$dossierRacine/safe-config/monservice-config.inc";
+
+def executer(conn, requete, valeurs, code_erreur, client, retour):
+    """
+    Exécute une requête qui modifie la BD distante.
+
+    Les valeurs sont transmises séparément de la requête, ce qui protège contre les injections SQL.
+    Retourne True si l'opération a réussi. Sinon, ajoute l'erreur aux informations retournées.
+    """
+    try:
+        with conn.cursor() as cur:
+            cur.execute(requete, valeurs)
+        return True
+    except pymysql.MySQLError as e:
+        ajouter_erreur(retour, code_erreur, e, client)
+        return False
+
+
+def ajouter_erreur(retour, code, exception=None, client=None):
+    """
+    Ajoute une erreur aux informations retournées et l'inscrit dans le fichier journal.
+
+    Les détails techniques (exception) sont inscrits seulement dans le journal :
+    ils ne doivent pas être transmis à l'application mobile.
+    """
+    message = MESSAGES_ERREUR[code]
+    erreur = {"code": code}
+    if client is not None:
+        erreur["uuid"] = client["uuid"]
+    erreur["message"] = message
+    retour["erreurs"].append(erreur)
+    app.logger.error("%s - client: %s - %s", message, client, exception)
 ```
 
 ### Tester le service Web manuellement
@@ -661,7 +477,9 @@ Une fois le service Web écrit et testé, vous êtes prêts à le consommer dans
 
     « How to Test and Play with Web APIs the Easy Way with Postman ». Free Code Camp. [https://www.freecodecamp.org/news/how-to-test-and-play-with-web-apis-the-easy-way-with-postman](https://www.freecodecamp.org/news/how-to-test-and-play-with-web-apis-the-easy-way-with-postman/)
 
-    « Debug a PHP HTTP request ». phpStorm. <https://www.jetbrains.com/help/phpstorm/debugging-a-php-http-request.html#create_http_request_debug_config>
+    « Quickstart ». Flask. <https://flask.palletsprojects.com/en/stable/quickstart/>
+
+    « PyMySQL Examples ». PyMySQL. <https://pymysql.readthedocs.io/en/latest/user/examples.html>
 
 ## Synchronisation dans les deux sens
 

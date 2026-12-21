@@ -162,52 +162,56 @@ Afin de limiter les risques, il est possible de restreindre le nombre d'appels r
 
 Voici un exemple de service Web intermédiaire.
 
-Les informations sensibles seront stockées dans un fichier en dehors de la racine Web.
+Les informations sensibles seront stockées dans le fichier `.env`, qui ne doit jamais être ajouté à Git.
 
-```php title="/safe-config/serviceintermediaire-config.inc (safe-config doit être hors de la racine Web)"
-<?php
-  return [
-    'cleApi' => '2fa6caa92319.....8efa130d78d59B0',
-];
+```text title=".env (ne doit pas être ajouté à Git)"
+CLE_API=2fa6caa92319.....8efa130d78d59B0
 ```
+
+Si vous utilisez les [services Docker du cours](../complements/docker-services.md), il faut transmettre cette variable au conteneur Flask en l'ajoutant dans la section `environment` du service `web` :
+
+```yaml title="docker-compose.yml"
+  web:
+    environment:
+      ...
+      CLE_API: ${CLE_API}
+```
+
+Ajoutez également la bibliothèque [requests](https://requests.readthedocs.io/), qui permet d'appeler un autre service Web, dans le fichier `app/requirements.txt`. Relancez ensuite les conteneurs avec `docker-compose up -d --build`.
 
 Le code du service Web ressemblera à ceci :
 
-```php title="serviceintermediaire/index.php"
-$ip = $_SERVER['REMOTE_ADDR'];
-$maxRequetes = 10;
-$periodeSecondes = 60;
+```python title="app/app.py"
+import os
 
-// fonction à coder pour vérifier si cette adresse IP dépasse le nombre de requêtes permises
-if (!verifierRateLimit($ip, $maxRequetes, $periodeSecondes)) {
-    http_response_code(429);   // Too Many Requests
-    echo json_encode(['erreur' => 'Trop de requêtes. Réessayez plus tard.', JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES]);
-    exit;
-}
+import requests
+from flask import Flask, jsonify, request
 
-$dossierRacine = dirname(__FILE__, 2); // ajuster selon le niveau de hiérarchie du fichier actuel
-$config = require "$dossierRacine/safe-config/serviceintermediaire-config.inc";
-$urlService = "https://le-service-web.com/api={$config['cleApi']}";
-$payload = ... ;  // si le service avec API attend des données d'entrée dans le body de la requête HTTP
+app = Flask(__name__)
+app.json.ensure_ascii = False   # conserve les caractères accentués
 
-// appel de l'API à l'aide de curl
-$ch = curl_init($urlService);   // curl handle
+MAX_REQUETES = 10
+PERIODE_SECONDES = 60
 
-curl_setopt_array($ch, [
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_POST => true,
-    CURLOPT_POSTFIELDS => $payload,
-    CURLOPT_HTTPHEADER => [
-        'Content-Type: application/json',
-    ],
-]);
 
-$response = curl_exec($ch);
-$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
+@app.route("/", methods=["GET", "POST"])
+def service_intermediaire():
+    # fonction à coder pour vérifier si cette adresse IP dépasse le nombre de requêtes permises
+    if not verifier_rate_limit(request.remote_addr, MAX_REQUETES, PERIODE_SECONDES):
+        return jsonify(erreur="Trop de requêtes. Réessayez plus tard."), 429   # Too Many Requests
 
-http_response_code($status);   // le code d'état HTTP du service avec API sera transmis au .app
-echo $response;   // la réponse du service avec API sera transmise au .app
+    url_service = f"https://le-service-web.com/api={os.environ['CLE_API']}"
+    payload = request.get_json(silent=True)   # si le service avec API attend des données d'entrée dans le body de la requête HTTP
+
+    # appel de l'API à l'aide de la bibliothèque requests
+    try:
+        reponse = requests.post(url_service, json=payload, timeout=10)
+    except requests.RequestException:
+        # ne pas retourner le détail de l'exception : il contient l'URL, donc la clé d'API
+        return jsonify(erreur="Le service Web ne répond pas."), 502   # Bad Gateway
+
+    # la réponse du service avec API et son code d'état HTTP seront transmis au .app
+    return reponse.content, reponse.status_code, {"Content-Type": reponse.headers.get("Content-Type", "application/json")}
 ```
 
 Dans l'application SwiftUI, le fichier de configuration pointera vers un URL différent lorsque l'application est compilée pour la production.

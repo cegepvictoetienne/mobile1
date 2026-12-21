@@ -97,7 +97,7 @@ func appelerService(items: [Item]) async throws {
   let itemsJSON = try JSONEncoder().encode(items)
 
   // URL du service Web
-  guard let url = URL(string: "http://127.0.0.1/monapi/synchro-items.php") else {
+  guard let url = URL(string: "http://127.0.0.1:5000/synchro-items") else {
     // Arrivera ici si l'URL est invalide, par exemple s'il s'agit d'une chaîne vide ou qui contient des caractères accentués.
     throw URLError(.badURL)
   }
@@ -616,29 +616,29 @@ Je vous fais une seconde démonstration ici avec un service Web de type GET dont
 Le code de ce service Web est tout simple :
 
 ```python title="python"
-/**
- * Pour tester les codes d'état HTTP d'un service Web ainsi que les valeurs retournées.
- * @author Étienne Rivard
- * Utilisation dans le navigateur :
- * https://test.profinfo.ca/ -> donne erreur 404
- * https://test.profinfo.ca/?etat=200 -> donne une erreur 200
- * https://test.profinfo.ca/?etat=500 -> donne une erreur 500
- */
+"""
+Pour tester les codes d'état HTTP d'un service Web ainsi que les valeurs retournées.
+Auteur : Étienne Rivard
+Utilisation dans le navigateur :
+https://test.profinfo.ca/ -> donne erreur 404
+https://test.profinfo.ca/?etat=200 -> donne une erreur 200
+https://test.profinfo.ca/?etat=500 -> donne une erreur 500
+"""
 from flask import Flask, jsonify, request
 
 app = Flask(__name__)
-app.json.ensure_ascii = False  # keep accents readable in JSON ("Réussi!")
+app.json.ensure_ascii = False 
 
 
 @app.route("/")
 def etat():
     valeur = request.args.get("etat")
 
-    # No "etat" in the URL -> 404
+    # Pas d'état dans l'URL -> 404
     if valeur is None or valeur == "":
         return jsonify(code=3, message="Information manquante"), 404
 
-    # "etat" must be a valid HTTP status code to be used as the response code
+    # "etat" doit être un code de réponse valide
     try:
         http_response_code = int(valeur)
     except ValueError:
@@ -680,7 +680,7 @@ En gros, le fonctionnement va comme suit :
 
 1. Pendant une session de travail, la première fois que l'application distante a besoin du service Web, elle lui fournit des informations d'authentification (code d'usager - mot de passe).
 2. Lorsqu'il détecte qu'il a reçu un code d'usager et un mot de passe, le service Web vérifie ces informations et, si elles sont valides, il retourne un jeton.
-   1. Le jeton peut être une simple chaîne générée du côté serveur, par exemple avec random_bytes().
+   1. Le jeton peut être une simple chaîne générée du côté serveur, par exemple avec [secrets.token_hex()](https://docs.python.org/fr/3/library/secrets.html#secrets.token_hex).
    2. Pour plus de sécurité, on peut utiliser un jeton Web JSON (**JSON Web Token** ou JWT). Il s'agit ici encore d'une chaîne générée par le serveur mais cette chaîne contient des informations qui sont cryptées. La chaîne est en fait composée de trois parties : l'en-tête (**header**), les données (charge utile, **payload**) et la signature (**signature**).
 3. Lors des appels suivants, l'application fournit le jeton dans son entête HTTP. Le service Web s'assure que le jeton est valide et si oui, il effectue le travail demandé.
 
@@ -694,82 +694,76 @@ Cette clé secrète, qui ne doit être connue que par le service Web, sera utili
 
 Pour générer une clé secrète :
 
-```php title="PHP"
-$secret = bin2hex(random_bytes(32));
-echo $secret;
+```python title="Python"
+import secrets
+
+print(secrets.token_hex(32))
 ```
 
-Vous pouvez maintenant mettre ces lignes en commentaire (ou les supprimer) et ajouter la clé secrète dans votre fichier de configurations.
+Vous pouvez maintenant mettre ces lignes en commentaire (ou les supprimer) et ajouter la clé secrète dans votre fichier `.env`, qui ne doit jamais être ajouté à Git.
 
-```php title="PHP"
-$secret = 'a930902390832e7090c889d7fe1eea6a5d89e186631a08540ed017a554fe4774';
+```text title=".env (ne doit pas être ajouté à Git)"
+JWT_SECRET=a930902390832e7090c889d7fe1eea6a5d89e186631a08540ed017a554fe4774
+```
+
+Le service Web pourra ensuite la retrouver dans ses variables d'environnement. Si vous utilisez les [services Docker du cours](../complements/docker-services.md), ajoutez `JWT_SECRET: ${JWT_SECRET}` dans la section `environment` du service `web` du fichier `docker-compose.yml`.
+
+```python title="Python"
+import os
+
+secret = os.environ["JWT_SECRET"]
 ```
 
 ### Génération du jeton par le service Web
 
-En PHP, le jeton peut être généré à l'aide d'une bibliothèque telle que [ReallySimpleJWT](https://github.com/RobDWaller/ReallySimpleJWT).
+En Python, le jeton peut être généré à l'aide d'une bibliothèque telle que [PyJWT](https://pyjwt.readthedocs.io/).
 
 Il est également possible de générer le jeton à l'aide de cet extrait de code inspiré de l'article « Create Your JWTs From Scratch » disponible ici : <https://dzone.com/articles/create-your-jwts-from-scratch>.
 
-```php title="PHP"
-/**
- * Effectue l'encodage en base64 d'une chaîne et la rend propre à être utilisée dans un URL.
- * Source : https://dzone.com/articles/create-your-jwts-from-scratch
- *
- * @param String $text Texte à encoder.
- *
- * @return string Texte encodé.
- *
- */
-// PHP has no function, so let's define one that
-// does some magic by replacing + with -, / with _ and = with ''.
-// This way we can pass the string within URLs without
-// any URL encoding.
-function base64UrlEncode($text) {
-    return str_replace(
-        ['+', '/', '='],
-        ['-', '_', ''],
-        base64_encode($text)
-    );
-}
+```python title="Python"
+import base64
+import hashlib
+import hmac
+import json
+import time
 
-/**
- * Génère un jeton JWT.
- * Inspiré de https://dzone.com/articles/create-your-jwts-from-scratch
- *
- * @param String $secret Chaîne secrète.
- * @param Int $login Code d'authentification de l'usager.
- *
- * @return string Jeton JWT.
- *
- */
-function genererJWT($secret, $login) {
-    $header = json_encode([
-        'typ' => 'JWT',
-        'alg' => 'HS256'
-    ]);
 
-    $payload = json_encode([
-        'login' => $login,
-        'exp' => time() + 3600
-    ]);
+def base64_url_encode(donnees):
+    """
+    Encode des octets en base64 et rend le résultat propre à être utilisé dans un URL.
 
-    $base64UrlHeader = base64UrlEncode($header);
-    $base64UrlPayload = base64UrlEncode($payload);
-    $signature = hash_hmac('sha256', $base64UrlHeader . "." . $base64UrlPayload, $secret, true);
-    $base64UrlSignature = base64UrlEncode($signature);
+    urlsafe_b64encode() remplace + par - et / par _. Il reste à retirer les = à la fin.
+    """
+    return base64.urlsafe_b64encode(donnees).rstrip(b"=").decode()
 
-    $jwt = $base64UrlHeader . "." . $base64UrlPayload . "." . $base64UrlSignature;
 
-    return $jwt;
-}
+def signer(secret, texte):
+    """Retourne la signature HMAC SHA-256 d'un texte, encodée en base64 pour un URL."""
+    signature = hmac.new(secret.encode(), texte.encode(), hashlib.sha256).digest()
+    return base64_url_encode(signature)
+
+
+def generer_jwt(secret, login):
+    """
+    Génère un jeton JWT valide pendant une heure.
+    Inspiré de https://dzone.com/articles/create-your-jwts-from-scratch
+
+    secret : chaîne secrète.
+    login : code d'authentification de l'usager.
+    """
+    header = json.dumps({"typ": "JWT", "alg": "HS256"}, separators=(",", ":"))
+    payload = json.dumps({"login": login, "exp": int(time.time()) + 3600}, separators=(",", ":"))
+
+    contenu = base64_url_encode(header.encode()) + "." + base64_url_encode(payload.encode())
+
+    return contenu + "." + signer(secret, contenu)
 ```
 
-Un echo permet de prendre connaissance de la valeur du jeton.
+Un `print()` permet de prendre connaissance de la valeur du jeton.
 
-```php title="PHP"
-$jeton = genererJWT($secret, "toto");
-echo $jeton;
+```python title="Python"
+jeton = generer_jwt(secret, "toto")
+print(jeton)
 ```
 
 Vous obtiendrez une chaîne au format eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJsb2dpbiI6InRvdG8iLCJleHAiOjE3MTA3NzM1Mzd9.VWfTYzfCz39_brOUK7IQtfG407mFIoky6jgm0EKZ4W4
@@ -784,38 +778,35 @@ Certaines parties de cette chaîne peuvent être  décryptées : l'entête et la
 
 Quand le service Web reçoit un jeton JWT, il peut utiliser cette fonction pour valider le jeton.
 
-```php title="PHP"
-/**
- * Vérifie si un jeton JWT est valide.
- * Inspiré de https://dzone.com/articles/create-your-jwts-from-scratch
- *
- * @param String $secret Chaîne secrète.
- * @param String $jwt Jeton à valider.
- *
- * @return Bool True si le jeton est valide.
- *
- */
-function validerJWT($secret, $jwt) {
-    $tokenParts = explode('.', $jwt);
-    $header = base64_decode($tokenParts[0]);
-    $payload = base64_decode($tokenParts[1]);
-    $signatureProvided = $tokenParts[2];
+```python title="Python"
+def base64_url_decode(texte):
+    """Décode une chaîne encodée avec base64_url_encode()."""
+    # Remet les = qui ont été retirés lors de l'encodage : la longueur doit être un multiple de 4.
+    return base64.urlsafe_b64decode(texte + "=" * (-len(texte) % 4))
 
-    // check the expiration time - note this will cause an error if there is no 'exp' claim in the token
-    $now = time();
-    $tokenExpired = ($now - json_decode($payload)->exp) > 0;
 
-    // build a signature based on the header and payload using the secret
-    $base64UrlHeader = base64UrlEncode($header);
-    $base64UrlPayload = base64UrlEncode($payload);
-    $signature = hash_hmac('sha256', $base64UrlHeader . "." . $base64UrlPayload, $secret, true);
-    $base64UrlSignature = base64UrlEncode($signature);
+def valider_jwt(secret, jwt):
+    """
+    Vérifie si un jeton JWT est valide. Retourne True si c'est le cas.
+    Inspiré de https://dzone.com/articles/create-your-jwts-from-scratch
 
-    // verify it matches the signature provided in the token
-    $signatureValid = ($base64UrlSignature === $signatureProvided);
+    secret : chaîne secrète.
+    jwt : jeton à valider.
+    """
+    try:
+        header, payload, signature_fournie = jwt.split(".")
 
-    return !$tokenExpired && $signatureValid;
-}
+        # Recalcule la signature à partir de l'en-tête et de la charge utile, puis la compare à celle du jeton.
+        # compare_digest() effectue la comparaison en temps constant, ce qui est plus sécuritaire que ==.
+        signature = signer(secret, header + "." + payload)
+        if not hmac.compare_digest(signature.encode(), signature_fournie.encode()):
+            return False
+
+        # Vérifie que le jeton n'est pas expiré.
+        return json.loads(base64_url_decode(payload))["exp"] >= time.time()
+    except (ValueError, KeyError):
+        # Le jeton est mal formé ou il ne contient pas de date d'expiration.
+        return False
 ```
 
 ## Faire appel à un URL non sécurisé
