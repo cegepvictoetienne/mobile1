@@ -512,7 +512,7 @@ Si vous tentez d'ajouter une autre vue en haut ou en bas du `List`, par exemple 
 
 |  |  |
 | --- | --- |
-| List sans bouton | Problème avec bouton |
+| ![](./images/ListSansBouton.webp){width=300} | ![](./images/ListAvecBouton.webp){width=300} |
 | List sans bouton | List avec bouton - fond blanc sous le titre |
 
 Voici quelques techniques pour contourner ce problème.
