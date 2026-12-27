@@ -19,7 +19,7 @@ Sous macOS, ouvrez une fenêtre Terminal.
 Placez-vous dans le dossier dans lequel vous désirez installer les services. Ici, j'ai choisi de le placer sous `Documents`.
 
 ```text title="Terminal"
-cd /Users/monnom/Documents
+cd ~/Documents
 ```
 
 Clonez le répertoire Git des services.

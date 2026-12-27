@@ -63,7 +63,7 @@ Le service Web peut être appelé à différents moments, par exemple :
 
 ### Utiliser un URL non sécurisé pendant le développement
 
-Dans cet exemple, l'application appelle un service Web sur le serveur de développement local qui débute par `http://`. L'application doit donc être configurée pour pouvoir [utiliser un URL non sécurisé](consommer-un-service-web-avec-swiftui.md#faire-appel-a-un-url-non-securise).
+Dans cet exemple, l'application appelle un service Web sur le serveur de développement local qui débute par `http://`. L'application doit donc être configurée pour pouvoir utiliser un URL non sécurisé.
 
 Une fois le développement complété, il faudra mettre le service Web en ligne et changer l'URL du service car un service qui tourne localement sur l'ordinateur ne sera pas accessible à partir d'un périphérique tel un iPhone.
 
@@ -332,7 +332,7 @@ En effet, `.task{ ... }` est l'équivalent de `.onAppear { Task { ... } }`.
 
 La requête HTTP de cet exemple est de type GET. C'est pourquoi le paramètre passé à URLSession.shared.data() est un URL.
 
-Si vous devez lancer une requête HTTP de type POST ou si vous avez des informations à fournir dans l'en-tête HTTP, [il faudra initialiser une variable de type URLRequest](consommer-un-service-web-avec-swiftui.md#consommer-un-service-web-de-type-get-ou-post) et la fournir en paramètre à `URLSession.shared.data()`.
+Si vous devez lancer une requête HTTP de type POST ou si vous avez des informations à fournir dans l'en-tête HTTP, il faudra initialiser une variable de type `URLRequest` et la fournir en paramètre à `URLSession.shared.data()`.
 
 Cette requête retourne deux informations :
 
@@ -596,7 +596,7 @@ Il est possible de connaître le code d'état HTTP d'une page Web et des différ
 
 ## Vérifier le code d'état HTTP dans Chrome
 
-Lorsqu'on ouvre une page Web dans Google Chrome, il est possible de vérifier le [code d'état HTTP](consommer-un-service-web-avec-swiftui.md#les-codes-detat-http) retourné pour chacune des ressources chargée par la page.
+Lorsqu'on ouvre une page Web dans Google Chrome, il est possible de vérifier le code d'état HTTP retourné pour chacune des ressources chargée par la page.
 
 Il en va de même lorsqu'on fait appel à un service Web.
 
@@ -668,7 +668,7 @@ Lorsqu'un service Web est en ligne, il faut s'assurer que les seuls usagers ou a
 
 Dans sa forme la plus simple, l'authentification consistera à un code d'usager combiné à un mot de passe qui seront transmis au service Web afin qu'il confirme l'identité et les droits qui y sont rattachés.
 
-Si plusieurs aller-retours doivent être faits entre l'application distante et le service Web, on pourra implanter un mécanisme de [d'authentification avec jeton](consommer-un-service-web-avec-swiftui.md#bearer-authentication-et-json-web-token).
+Si plusieurs aller-retours doivent être faits entre l'application distante et le service Web, on pourra implanter un mécanisme de d'authentification avec jeton.
 
 ## Bearer authentication et JSON Web Token
 

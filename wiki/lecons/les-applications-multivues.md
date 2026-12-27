@@ -263,7 +263,7 @@ NavigationLink(destination: VueDetail(description: "Item XYZ", inventaire: 36)) 
 
 Lorsqu'une vue est affichée via un `NavigationLink`, SwiftUI ajoute automatiquement un bouton de retour dans la barre de navigation pour revenir à la vue précédente.
 
-Il est possible de cacher ce lien. Ce sera utile, par exemple, si vous utilisez [une autre technique pour refermer la vue enfant](les-applications-multivues.md).
+Il est possible de cacher ce lien. Ce sera utile, par exemple, si vous utilisez une autre technique pour refermer la vue enfant.
 
 ```swift title="Vue enfant (SwiftUI)"
 struct VueEnfant: View {

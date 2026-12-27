@@ -81,7 +81,7 @@ Attention cependant : le sens du lacet (**yaw**) pourrait être différent de ce
 
 ## Travailler avec l'attitude (tangage, roulis, lacet))
 
-Pour obtenir [l'orientation du téléphone dans l'espace](les-capteurs.md#lorientation-du-telephone-attitude) (attitude), la bibliothèque Core Motion combine les données du gyroscope et de l'accéléromètre.
+Pour obtenir l'orientation du téléphone dans l'espace (attitude), la bibliothèque Core Motion combine les données du gyroscope et de l'accéléromètre.
 
 Les données sur l'attitude sont disponibles à partir de la classe [CMMotionManager](https://developer.apple.com/documentation/coremotion/cmmotionmanager). Cette classe peut également fournir d'autres données, par exemple l'accélération, la rotation et la position par rapport au nord magnétique.
 

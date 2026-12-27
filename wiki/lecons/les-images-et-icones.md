@@ -114,7 +114,7 @@ AsyncImage(url: URL(string: "https://mobile1.profinfo.ca/images/apple-touch-icon
 
 ## Ajuster une image
 
-Dans une application SwiftUI, une image peut être affichée [à partir d'un fichier qui a été ajouté au projet](../complements/quelques-vues-swiftui.md#ajouter-une-image-dans-un-projet-swiftui) ou encore [directement à partir d'un URL](les-images-et-icones.md#asyncimage-pour-afficher-une-image-a-partir-dun-url).
+Dans une application SwiftUI, une image peut être affichée [à partir d'un fichier qui a été ajouté au projet](../complements/quelques-vues-swiftui.md#ajouter-une-image-dans-un-projet-swiftui) ou encore directement à partir d'un URL.
 
 Par défaut, l'image conserve sa taille originale sans tenir compte de la taille de l'écran ni de ce qui s'y trouve déjà.
 
@@ -396,7 +396,7 @@ Il suffit de cliquer sur le dernier icône (celui en forme d'étoile).
 
 Dans vos vues SwiftUI, il est facile d'intégrer une icône suivie d'un texte. Le contrôle [Label](https://developer.apple.com/documentation/swiftui/label) est conçu exactement pour celà.
 
-Il est possible de travailler avec [la bibliothèque d'icônes SF Symbols](les-images-et-icones.md#la-bibliotheque-dicones-sf-symbols).
+Il est possible de travailler avec la bibliothèque d'icônes SF Symbols.
 
 ```swift title="SwiftUI"
 Label("Ajouter", systemImage: "plus.circle")

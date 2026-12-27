@@ -202,7 +202,7 @@ Il est possible de modifier ces boutons en travaillant avec une vue personnalis�
 
 Notez qu'avec des boutons personnalisés, il n'y aura plus l'écran intermédiaire qui permet d'utiliser la photo ou de la reprendre.
 
-Je vous explique ici les modifications à apporter à une application de base avec caméra [basée sur UIViewControllerRepresentable](utiliser-la-camera-du-iphone-par-programmation.md#prendre-une-photo-directement-dans-lapplication).
+Je vous explique ici les modifications à apporter à une application de base avec caméra basée sur `UIViewControllerRepresentable`.
 
 ### Modifications dans CameraView
 

@@ -205,7 +205,7 @@ Un fichier .app est l'application en tant que telle. Ce fichier peut être plac�
 
 L'endroit de prédilection est le dossier `/Applications` mais vous devez déternir les droits d'administration sur l'ordinateur pour y copier des fichiers.
 
-Si vous ne détenez pas ces droit, un endroit intéressant est le dossier Applications sous votre dossier personnel (`/Users/monnom/Applications`).
+Si vous ne détenez pas ces droit, un endroit intéressant est le dossier Applications sous votre dossier personnel (`~/Applications`).
 
 ### Fichier .dmg
 
@@ -220,7 +220,7 @@ Pour effectuer une installation sans détenir les droits d'administration, suive
 
 - **Dans cette fenêtre**, faites un clic droit sur l'icône qui représente l'application puis choisissez **Copier**.
 - Ouvrez une nouvelle fenêtre Finder.
-- Rendez-vous dans le dossier désiré (ex : `/Users/monnom/Applications`) puis faites clic droit / **Coller**.
+- Rendez-vous dans le dossier désiré (ex : `~/Applications`) puis faites clic droit / **Coller**.
 
 ### Fichier .pkg
 
@@ -237,7 +237,7 @@ pkgutil –-expand nomDuPaquet.pkg destination
 Par exemple, pour extraire dans le dossier `tempo` (qui ne doit pas exister pour le moment) le contenu du fichier `MicrosoftOfficeInstaller.pkg` qui est présentement dans le dossier des téléchargements :
 
 ```bash title="Terminal"
-cd /Users/monnom/Downloads
+cd ~/Downloads
 pkgutil –expand MicrosoftOfficeInstaller.pkg tempo
 ```
 

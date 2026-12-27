@@ -6,7 +6,7 @@
 
 La fonctionnalité Face ID est disponible pour déverrouiller l'appareil depuis iPhone X.
 
-Si Face ID n'est pas disponible ou [s'il a été désactivé](l-authentification.md#desactiver-face-id), le code que je vous propose demandera à l'usager d'entrer le mot de passe de son téléphone.
+Si Face ID n'est pas disponible ou s'il a été désactivé, le code que je vous propose demandera à l'usager d'entrer le mot de passe de son téléphone.
 
 Pour que votre application demande une authentifiation lors de son ouverture, suivez ces étapes :
 
@@ -137,7 +137,7 @@ Pour désactiver Face ID :
 
 ## Prévisualiser une vue qui utilise FaceID
 
-Quand une application utilise [Face ID](l-authentification.md#face-id), le canevas de la vue qui fait appel à Face ID affichera par défaut que l'authentification n'a pas réussi.
+Quand une application utilise Face ID, le canevas de la vue qui fait appel à Face ID affichera par défaut que l'authentification n'a pas réussi.
 
 Si on veut voir la vue telle qu'elle apparaît une fois l'authenfication réussie, il faut apporter une modification à la vue ainsi qu'au #Preview.
 

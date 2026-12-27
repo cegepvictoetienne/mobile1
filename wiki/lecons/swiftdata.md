@@ -30,7 +30,7 @@ Si vous désirez vous lancer avec SwiftData, poursuivez la lecture de ce chapitr
 
 Par défaut, lorsqu'une application pour iPhone utilise une base de données gérée par SwiftData, la base de données SQLite générée sur le simulateur est placée dans un dossier dont le nom est au format :
 
-`/Users/monnom/Library/Developer/CoreSimulator/Devices/[UDID]/data/Containers/Data/Application/[app GUID]/Library/Application Support/default.store`
+`~/Library/Developer/CoreSimulator/Devices/[UDID]/data/Containers/Data/Application/[app GUID]/Library/Application Support/default.store`
 
 ### Outil de débogage et de développement
 
@@ -38,7 +38,7 @@ Pourquoi un développeur a-t-il besoin de savoir où est la base de données?
 
 Premièrement, ceci lui donne un outil de débogage supplémentaire.
 
-En effet, SwiftData se charge de créer la base de données et d'y [insérer les données initiales](swiftdata.md#inserer-des-donnees-initiales-dans-la-base-de-donnees) que vous aurez codées. Tout est réalisé automatiquement pour vous.
+En effet, SwiftData se charge de créer la base de données et d'y insérer les données initiales que vous aurez codées. Tout est réalisé automatiquement pour vous.
 
 Vous aurez besoin d'accéder à la base de données seulement lorsque vous désirez vous assurer que les données sont correctement enregistrées par votre application.
 
@@ -60,13 +60,13 @@ Si vous devez copier la base de données, il faut copier les trois fichiers pour
 
 ### UDID et app GUID
 
-Dans le chemin de la base de données, [UDID], acronyme pour **Unique Device ID**, représente [l'identifiant du simulateur](le-systeme-de-fichiers-de-ios.md#udid-et-app-guid) utilisé.
+Dans le chemin de la base de données, [UDID], acronyme pour **Unique Device ID**, représente l'identifiant du simulateur utilisé.
 
-[app GUID] représente [l'identifiant unique de l'application](le-systeme-de-fichiers-de-ios.md#udid-et-app-guid).
+[app GUID] représente l'identifiant unique de l'application  
 
 Le nom du dossier réel pourrait ressembler à ceci :
 
-`/Users/monnom/Library/Developer/CoreSimulator/Devices/BBC44596-3E5E-473B-944E-C5F0EE11C4A5/data/Containers/Data/Application/7CABA34E-2DC9-4553-8639-3E38967E5769/Library/Application Support`
+`~/Library/Developer/CoreSimulator/Devices/BBC44596-3E5E-473B-944E-C5F0EE11C4A5/data/Containers/Data/Application/7CABA34E-2DC9-4553-8639-3E38967E5769/Library/Application Support`
 
 ### Techniques pour retrouver facilement la base de données
 
@@ -74,23 +74,21 @@ Si vous avez besoin de retrouver physiquement la base de données, je vous propo
 
 ### Base de données interne
 
-SwiftData crée parfois une seconde base de données `default.store` dans un dossier au format `/Users/monnom/Library/Developer/CoreSimulator/Devices/[UDID]/data/Library/Application Support` (notez la fin du chemin qui est différente, notamment par l'absence du [app GUID]).
+SwiftData crée parfois une seconde base de données `default.store` dans un dossier au format `~/Library/Developer/CoreSimulator/Devices/[UDID]/data/Library/Application Support` (notez la fin du chemin qui est différente, notamment par l'absence du [app GUID]).
 
 Cette base de données fait partie de l'implémentation interne de SwiftData. Elle ne contient pas les tables liées à vos modèles.
 
 ## Structure d'une base de données SwiftData
 
-Lorsqu'on définit un ou plusieurs [modèles décorés avec la macro @Model](swiftdata.md#adapter-le-modele-et-lapplication-pour-swiftdata), SwiftData se charge automatiquement de créer une table pour chacun des modèles.
+Lorsqu'on définit un ou plusieurs modèles décorés avec la macro `@Model`, SwiftData se charge automatiquement de créer une table pour chacun des modèles.
 
-Par défaut, il crée ces tables dans une base de données SQLite nommée `default.store` (en fait, la BD est composée de [trois fichiers](swiftdata.md#emplacement-de-la-base-de-donnees-swiftdata)). La base de données est enregistrée [dans le dossier Application Support du Data Container](le-systeme-de-fichiers-de-ios.md#les-dossiers-de-lapplication-sous-ios).
+Par défaut, il crée ces tables dans une base de données SQLite nommée `default.store` (en fait, la BD est composée de trois fichiers). La base de données est enregistrée [dans le dossier Application Support du Data Container](le-systeme-de-fichiers-de-ios.md#les-dossiers-de-lapplication-sous-ios).
 
 Lorsque l'application est lancée dans le simulateur, on peut retrouver le chemin précis de la base de données à l'aide d'une des techniques présentées sur la fiche « [Retrouver un fichier dans le simulateur](les-fichiers-modifies-sur-un-appareil-mobile-ou-sur-le-simulateur.md) ».
 
 La structure interne de la base de données diffère de celle que nous définissons dans les modèles SwiftData car SwiftData ajoute des tables et des colonnes pour gérer l’intégrité et la persistance.
 
 Remarquez que SwiftData se charge de créer les clés étrangères requises mais il ne crée pas de contraintes d'intégrité référentielle dans la base de données car il gère lui-même l'intégrité des données via son modèle objet.
-
-Ici, j'ai utilisé [DbGate](editeur-visuel-sqlite-dbgate.md#installation-de-dbgate) pour visualiser le contenu de la base de données.
 
 ![Tables créées par SwiftData](images/SwiftData-TablesCreees.png)
 
@@ -118,7 +116,7 @@ Parmi les autres champs, notons :
 
 Lorsque vous travaillez avec SwiftData, [le modèle](le-modele.md#gerer-les-donnees-de-lapplication-en-memoire-initialiser-un-tableau-dinstances) doit être défini dans une classe spéciale.
 
-Lorsque l'application sera lancée, SwiftData créera automatiquement la base de données avec les tables qui correspondent aux modèles listés dans le [modelContainer](swiftdata.md#adapter-le-modele-et-lapplication-pour-swiftdata).
+Lorsque l'application sera lancée, SwiftData créera automatiquement la base de données avec les tables qui correspondent aux modèles listés dans le `modelContainer`.
 
 Voici un exemple d'un modèle SwiftData :
 
@@ -230,7 +228,7 @@ Lorsqu'une application utilise plusieurs tables, donc plusieurs modèles, il y a
 
 #### Application avec données initiales
 
-Dans le cas où l'application se charge [d'insérer des données initiales dans la base de données](swiftdata.md#inserer-des-donnees-initiales-dans-la-base-de-donnees), l'approche est légèrement différente.
+Dans le cas où l'application se charge d'insérer des données initiales dans la base de données, l'approche est légèrement différente.
 
 On fera tout de même appel à `.modelContainer` mais plutôt que de lui passer les modèles en paramètre, on fera appel au conteneur qui est responsable de l'insertion des données (ici, il s'appelle `preloadAppContainer`).
 
@@ -503,9 +501,9 @@ let preloadAppContainer: ModelContainer = {
 
 ### Insérer des données dans des tables liées
 
-Prenons comme exemple une application dans laquelle un item appartient à une catégorie et une catégorie peut avoir plusieurs items. On a donc une [relation de un à plusieurs](swiftdata.md#definir-des-relations-entre-les-tables) entre les catégories et les items.
+Prenons comme exemple une application dans laquelle un item appartient à une catégorie et une catégorie peut avoir plusieurs items. On a donc une relation de un à plusieurs entre les catégories et les items.
 
-Le modèle de la table enfant (ici : Item) doit avoir un [constructeur qui ne requiert pas de paramètre pour la clé étrangère](swiftdata.md#definir-des-relations-entre-les-tables) (ici : la catégorie).
+Le modèle de la table enfant (ici : Item) doit avoir un constructeur qui ne requiert pas de paramètre pour la clé étrangère (ici : la catégorie).
 
 Le modèle de la table parent (ici : Categorie) doit avoir un constructeur qui permet de définir les données liées dans la table enfant (ici : le tableau d'items). Au besoin, le constructeur pourrait définir un tableau vide s'il n'est lié à aucune donnée de la table enfant.
 
@@ -695,7 +693,7 @@ struct ContentView: View {
 
 Il est cependant préférable d'insérer les données initiales à l'aide du `ModelContext` car le code sera exécuté une seule fois au début de l'application alors qu'avec le `onAppear()`, le code peut être exécuté plusieurs fois, ce qui forcera l'application à vérifier la présence de données à chaque fois.
 
-De plus, avec l'approche du `preloadAppContainer`, le code pourra être utilisé pour [voir les données initiales dans le canevas](swiftdata.md#donnees-swiftdata-affichees-dans-le-canevas-preview).
+De plus, avec l'approche du `preloadAppContainer`, le code pourra être utilisé pour voir les données initiales dans le canevas.
 
 ??? info "Pour plus d'information"
 
@@ -707,13 +705,13 @@ De plus, avec l'approche du `preloadAppContainer`, le code pourra être utilisé
 
 ## Requêtes pour retrouver les données de la base de données (@Query)
 
-Une fois que votre [modèle a été adapté pour SwiftData](swiftdata.md#adapter-le-modele-et-lapplication-pour-swiftdata), il est tout simple d'effectuer une requête pour afficher les données dans votre application.
+Une fois que votre modèle a été adapté pour SwiftData, il est tout simple d'effectuer une requête pour afficher les données dans votre application.
 
 Notez que la création de la base de données et de ses tables à partir des modèles est prise en charge par SwiftData.
 
 Notez également que les données peuvent avoir été insérées par l'une de ces techniques :
 
-- [insérées initialement à l'aide du ModelContainer](swiftdata.md#inserer-des-donnees-initiales-dans-la-base-de-donnees)
+- insérées initialement à l'aide du `ModelContainer`
 - [insérées par l'application](crud-avec-swiftdata.md#operations-crud-avec-swiftdata-ajouter-modifier-ou-supprimer-des-donnees) selon la logique mise en place (ex : quand un usager clique sur un bouton pour insérer des données)
 
 ### Requête simple
@@ -755,7 +753,7 @@ List {
 
 ### Enchaînement d'objets
 
-Lorsqu'il y a une [relation entre deux tables](swiftdata.md#definir-des-relations-entre-les-tables), les données de la secondes table pourront être retrouvées en enchaînant les objets.
+Lorsqu'il y a une relation entre deux tables, les données de la secondes table pourront être retrouvées en enchaînant les objets.
 
 ```swift title="SwiftUI"
 Text(item.categorie.titre)
@@ -869,13 +867,13 @@ do {
 
 ## Données SwiftData affichées dans le canevas (#Preview)
 
-Lorsque les données d'une application mobile iOS sont chargées à l'aide de SwiftData ([@Query](swiftdata.md#requetes-pour-retrouver-les-donnees-de-la-base-de-donnees-query)), il faut ajuster la prévisualisation pour que des données apparaissent dans le canevas.
+Lorsque les données d'une application mobile iOS sont chargées à l'aide de SwiftData (`@Query`), il faut ajuster la prévisualisation pour que des données apparaissent dans le canevas.
 
 ### Prévisualiser avec les données en mémoire initialisées par le modelContainer
 
 Le canevas travaille avec des données en mémoire. Il n'a pas accès à la base de données.
 
-Pour prévisualiser l'application avec des données, une technique intéressante consiste à réutiliser [le modelContainer qui ajoute les données initiales dans la base de données](swiftdata.md#inserer-des-donnees-initiales-dans-la-base-de-donnees).
+Pour prévisualiser l'application avec des données, une technique intéressante consiste à réutiliser le `modelContainer` qui ajoute les données initiales dans la base de données.
 
 Ceci permettra au canevas d'exécuter la requête `@Query` à partir de données en mémoire, initialisées par le `modelContainer`.
 
@@ -936,7 +934,7 @@ Notez que cette procédure supprimera toutes les données en cache du simulateur
   xcrun simctl --set previews delete all
   ```
 
-  Ceci supprimera les fichiers présents dans le dossier `/Users/monnom/Library/Developer/Xcode/UserData/Previews/Simulator Devices`.
+  Ceci supprimera les fichiers présents dans le dossier `~/Library/Developer/Xcode/UserData/Previews/Simulator Devices`.
 
 ### Si la commande ne fonctionne pas
 

@@ -364,7 +364,7 @@ Avec ce résultat, on comprend que le parent de chacun des rectangles est la pla
 
 ## Modifieur .zIndex()
 
-Lorsqu'on travaille avec du positionnement relatif ([.offset()](quelques-modifieurs.md#modifieur-offset)) ou absolu ([.position()](quelques-modifieurs.md#modifieur-position)), il peut arriver que deux éléments graphiques se superposent.
+Lorsqu'on travaille avec du positionnement relatif (`.offset()`) ou absolu (`.position()`), il peut arriver que deux éléments graphiques se superposent.
 
 Le modifieur .[zIndex()](https://developer.apple.com/documentation/swiftui/view/zindex(_:)) permet d'indiquer quel élément apparaîtra par-dessus l'autre.
 

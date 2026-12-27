@@ -42,7 +42,6 @@ nav = [
     {"Les préférences utilisateur" = "lecons/les-preferences-utilisateur.md"},
     {"Les listes" = "lecons/les-listes.md"},
     {"SQLite" = "lecons/sqlite.md"},
-    {"Éditeur Visuel SQLite : DbGate" = "lecons/editeur-visuel-sqlite-dbgate.md"},
     {"Éditeur Visuel SQLite : Valentina Studio" = "lecons/editeur-visuel-sqlite-valentina-studio.md"},
     {"Le système de fichiers de iOS" = "lecons/le-systeme-de-fichiers-de-ios.md"},
     {"SwiftData" = "lecons/swiftdata.md"},

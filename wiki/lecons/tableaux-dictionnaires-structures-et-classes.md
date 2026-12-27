@@ -359,7 +359,7 @@ let monDictionnaire:[String:Int] = ["ABC":10, "DEF":3, "GHI":8]
 
 ## Structure vs classe
 
-Swift propose des [structures](tableaux-dictionnaires-structures-et-classes.md#les-structures) et des [classes](../complements/le-langage-swift-reference.md#les-classes) pour représenter des données et des comportements.
+Swift propose des structures et des [classes](../complements/le-langage-swift-reference.md#les-classes) pour représenter des données et des comportements.
 
 La différence entre les deux n'est pas si évidente à prime abord.
 

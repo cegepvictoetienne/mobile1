@@ -171,7 +171,7 @@ Il est maintenant possible d'encoder en JSON des objets de la classe Item ou de 
 
 ## Encodage et décodage avec des tables liées
 
-On a vu qu'il était possible d'indiquer précisément comment [encoder](conversion-json-codable-encodable-decodable.md#rendre-un-modele-swiftdata-encodable-ou-decodable) les instances d'un modèle SwiftData.
+On a vu qu'il était possible d'indiquer précisément comment encoder les instances d'un modèle SwiftData.
 
 Lorsque le modèle SwiftData contient des références à d'autres modèles, par exemple pour définir une relation entre des tables, il faut s'assurer que chaque modèle réponde lui aussi au protocole Codable.
 
@@ -223,7 +223,7 @@ La gestion des dates est toujours particulière dans les différents langages de
 
 Et le langage Swift ne fait pas exception.
 
-Je vous explique ici comment encoder correctement les dates à l'aide du protocole [Encodable](conversion-json-codable-encodable-decodable.md#codable-pour-permettre-lencodage-et-le-decodage-json).
+Je vous explique ici comment encoder correctement les dates à l'aide du protocole `Encodable`.
 
 ### Comment la date est représentée dans Swift
 
@@ -307,7 +307,7 @@ dateFormatter.timeZone = TimeZone(identifier: "America/Toronto")
 
 ## Vérifier le contenu d'une chaîne JSON
 
-Dans une application SwiftUI, lorsqu'on [encode des données au format JSON](conversion-json-codable-encodable-decodable.md#codable-pour-permettre-lencodage-et-le-decodage-json), le débogage sera facilité si on connaît la technique pour vérifier le résultat de l'encodage.
+Dans une application SwiftUI, lorsqu'on encode des données au format JSON, le débogage sera facilité si on connaît la technique pour vérifier le résultat de l'encodage.
 
 Par défaut, quand on fait un [print()](deboguer-une-application-swiftui.md#print-debugprint-dump) de la chaîne encodée, on ne voit que sa taille.
 

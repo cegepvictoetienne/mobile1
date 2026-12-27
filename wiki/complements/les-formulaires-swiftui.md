@@ -280,11 +280,11 @@ Form {
 
 ### Bouton pour traiter le formulaire
 
-Voir la fiche « [Bouton pour traiter le formulaire](les-formulaires-swiftui.md#bouton-pour-traiter-le-formulaire_1) » .
+Voir la fiche « Bouton pour traiter le formulaire » .
 
 ### Configurer le clavier
 
-Voir la fiche « [Configurer le clavier du téléphone](les-formulaires-swiftui.md#configurer-le-clavier-du-telephone) ».
+Voir la fiche « Configurer le clavier du téléphone ».
 
 ### Quelques autres modifieurs
 
@@ -616,7 +616,7 @@ struct ContentView: View {
 
 ## Limiter le nombre de caractères dans un TextField
 
-Je vous partage une petite astuce qui permet de limiter le nombre de caractères entrés dans un [TextField](les-formulaires-swiftui.md#textfield) avec SwiftUI.
+Je vous partage une petite astuce qui permet de limiter le nombre de caractères entrés dans un `TextField` avec SwiftUI.
 
 La technique consiste à utiliser la méthode [onChange()](../lecons/reagir-a-un-changement.md) afin d'ajuster la variable si elle contient plus de caractères que désiré.
 

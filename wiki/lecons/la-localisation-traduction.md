@@ -246,7 +246,7 @@ Si jamais la clé ne s'y trouvait pas ou si elle n'a pas été localisée, il af
 
 ## Tenir compte de la localisation dans le canevas
 
-Lorsqu'une application a été [correctement localisée](la-localisation-traduction.md#application-swiftui-bilingue), le canevas peut afficher les chaînes localisées si vous lui fournissez une indication sur la langue attendue.
+Lorsqu'une application a été correctement localisée, le canevas peut afficher les chaînes localisées si vous lui fournissez une indication sur la langue attendue.
 
 ```swift title="SwiftUI"
 #Preview {

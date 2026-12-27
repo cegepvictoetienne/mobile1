@@ -42,7 +42,7 @@ La taille des différents types dynamiques est spécifiée ici : <https://develo
 
 Voici un aperçu des différents types dynamiques.
 
-Le dernier texte sur l'image utilise une taille fixe, tel que démontré [dans la section plus bas](quelques-vues-swiftui.md#text).
+Le dernier texte sur l'image utilise une taille fixe, tel que démontré dans la section plus bas.
 
 ![Types dynamiques](images/SwiftUI-Font.png)
 
@@ -108,7 +108,7 @@ Un bouton peut prendre n'importe quelle apparence.
 
 Je vous présente ici quelques exemples.
 
-Dans les premiers exemples, le bouton ne fait rien. Je vous montre [plus bas](quelques-vues-swiftui.md#button) comment spécifier l'action qu'il doit réaliser.
+Dans les premiers exemples, le bouton ne fait rien. Je vous montre plus bas comment spécifier l'action qu'il doit réaliser.
 
 #### Texte cliquable
 
@@ -312,7 +312,7 @@ Button(action: {
 
 #### Image cliquable
 
-Le bouton peut aussi être sous forme d'[image](quelques-vues-swiftui.md#ajouter-une-image-dans-un-projet-swiftui).
+Le bouton peut aussi être sous forme d'image.
 
 Ici, j'ai choisi de placer du texte par-dessus l'image et d'utiliser des modifieurs pour obtenir un résultat plus esthétique. Bon, on s'en reparlera pour l'esthétisme, ça parait que je ne suis pas graphiste ;-)
 
@@ -419,7 +419,7 @@ if adresse != nil {
 
 ### Lien sur une image
 
-Plutôt que de fournir un texte sur lequel on cliquera, il est possible d'utiliser une image, un Label ou même un assemblage dans un [contrôle d'empilement](quelques-vues-swiftui.md#les-controles-dempilement-vstack-hstack-zstack).
+Plutôt que de fournir un texte sur lequel on cliquera, il est possible d'utiliser une image, un Label ou même un assemblage dans un contrôle d'empilement.
 
 ```swift title="SwiftUI"
 Link(destination: URL(string: "https://mobile1.profinfo.ca")!) {
@@ -583,7 +583,7 @@ Button("Synchroniser") {
 
 L'alerte peut contenir autant de boutons que désiré, ce qui ouvre la porte à une foule de possibilités, par exemple poser une question.
 
-**Notez cependant que généralement, [.confirmationDialog](quelques-vues-swiftui.md#demander-une-confirmation-avec-confirmationdialog) est plus approprié pour demander une confirmation.**
+**Notez cependant que généralement, `.confirmationDialog` est plus approprié pour demander une confirmation.**
 
 Lorsqu'une alerte est utilisée pour poser une question, il est important de montrer clairement à l'usager qu'il peut accepter (ex : bouton OK ou Oui) ou refuser (ex : bouton Annuler ou Non) ce qui lui est demandé.
 
@@ -667,7 +667,7 @@ La méthode [confirmationDialog()](https://developer.apple.com/documentation/swi
 
 ### confirmationDialog vs alert
 
-Le fonctionnement de `confirmationDialog` ressemble à celui de [alert](quelques-vues-swiftui.md#message-popup-avec-alert) : une variable d'état contrôle si le popup doit être affiché ou non et on peut définir quels boutons seront affichés et quelles actions ils déclencheront.
+Le fonctionnement de `confirmationDialog` ressemble à celui de `alert` : une variable d'état contrôle si le popup doit être affiché ou non et on peut définir quels boutons seront affichés et quelles actions ils déclencheront.
 
 Voici comment choisir entre une alerte et une boîte de confirmation :
 
@@ -869,7 +869,7 @@ Label("Ajouter", systemImage: "plus.circle")
 
 ![Label](../lecons/images/SwiftUI-Label.png)
 
-Il est également possible d'utiliser une [image que vous avez ajoutée dans votre projet](quelques-vues-swiftui.md#ajouter-une-image-dans-un-projet-swiftui).
+Il est également possible d'utiliser une image que vous avez ajoutée dans votre projet.
 
 ```swift title="SwiftUI"
 Label("Profil", image: "user")

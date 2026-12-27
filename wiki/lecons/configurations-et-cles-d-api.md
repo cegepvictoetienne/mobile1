@@ -32,7 +32,7 @@ let url = URL(string: AppConfig.urlApi)
 
 Attention : cette technique ne doit pas servir pour stocker des informations sensibles.
 
-La technique pour cela est expliquée dans la fiche « [Stocker une clé d'API de façon sécurisée pendant le développement](configurations-et-cles-d-api.md#stocker-une-cle-dapi-de-facon-securisee-pendant-le-developpement) ».
+La technique pour cela est expliquée dans la fiche « Stocker une clé d'API de façon sécurisée pendant le développement ».
 
 ## Stocker une clé d'API de façon sécurisée pendant le développement
 
@@ -42,7 +42,7 @@ Pendant la phase de développement, les fichiers de configuration Xcode sont tou
 
 L'astuce consiste à inscrire la clé d'API dans un fichier de configuration qui sera lié à l'application en phase de développement **mais pas en phase de production**.
 
-La technique pour sécuriser une clé d'API en production est tout à fait différente. Les détails sont exposés dans la fiche « [Stocker une clé d'API de façon sécurisée pour la production](configurations-et-cles-d-api.md#stocker-une-cle-dapi-de-facon-securisee-pour-la-production) ».
+La technique pour sécuriser une clé d'API en production est tout à fait différente. Les détails sont exposés dans la fiche « Stocker une clé d'API de façon sécurisée pour la production ».
 
 Pour l'instant, concentrons-nous sur la phase de développement.
 
@@ -102,7 +102,7 @@ Pour rendre notre clé disponible, il faut faire un [ajout dans info.plist](info
 
 ### Extraction des informations
 
-Pour extraire des données de ce fichier, nous allons ajouter une propriété dans le fichier [AppConfig.swift](configurations-et-cles-d-api.md#configurations-dans-une-enumeration) qui contient les différentes configurations de l'application.
+Pour extraire des données de ce fichier, nous allons ajouter une propriété dans le fichier `AppConfig.swift` qui contient les différentes configurations de l'application.
 
 Si vous n'avez pas déjà créé un tel fichier, ajoutez-le maintenant.
 
@@ -259,4 +259,4 @@ Pour compiler l'application pour la production :
 
 Après avoir lancé la compilation en cliquant sur le bouton Play, le fichier .app à déployer peut être retrouvé dans le menu **Product** / **Show Build Folder in Finder**.
 
-Son chemin complet sera sous la forme `/Users/monnom/Library/Developer/Xcode/DerivedData/MonProjet-dsasphlsfyjrssglslplkxhspxis/Build/Products/Release-iphoneos/MonProjet.app`.
+Son chemin complet sera sous la forme `~/Library/Developer/Xcode/DerivedData/MonProjet-dsasphlsfyjrssglslplkxhspxis/Build/Products/Release-iphoneos/MonProjet.app`.

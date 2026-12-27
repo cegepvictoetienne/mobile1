@@ -145,7 +145,7 @@ let dansDixMinutes = Date().addingTimeInterval(10 * 60)
 
 ### Fuseau horaire
 
-Par défaut, la date créée avec un DateFormatter est basée sur le fuseau horaire de l'appareil. Cependant, [sa représentation interne](les-dates.md#comment-swift-represente-les-dates) est toujours basée sur fuseau horaire GMT (Greenwich Mean Time).
+Par défaut, la date créée avec un DateFormatter est basée sur le fuseau horaire de l'appareil. Cependant, sa représentation interne est toujours basée sur fuseau horaire GMT (Greenwich Mean Time).
 
 Donc, si la date créée est au fuseau horaire de Montréal, sa représentation interne sera ajustée pour représenter l'heure GMT. Par exemple, s'il est 7h43 à Montréal, la représentation interne aura 5 heures de moins, soit 2h43.
 
@@ -164,7 +164,7 @@ if let dateTransaction = dateFormatter.date(from: dateTransactionString) {
 
 ### Créer une chaîne à partir d'une date
 
-Si vous avez besoin d'effectuer l'opération inverse, c'est-à-dire créer une chaîne à partir d'une instance de Date, consultez la fiche « [Convertir une date en chaîne](les-dates.md#convertir-une-date-en-chaine) ».
+Si vous avez besoin d'effectuer l'opération inverse, c'est-à-dire créer une chaîne à partir d'une instance de Date, consultez la fiche « Convertir une date en chaîne ».
 
 ??? info "Pour plus d'information"
 
@@ -259,7 +259,7 @@ Voici quelques exemples des formats possibles.
 
 Pour avoir un maximum de contrôle sur le format de la date, il est possible de travailler avec un DateFormatter().
 
-La syntaxe est très semblable à celle utilisée [pour instancier une date](les-dates.md#initialiser-une-date-avec-swift). La seule différence est l'utilisation de la méthode `string()`.
+La syntaxe est très semblable à celle utilisée pour instancier une date. La seule différence est l'utilisation de la méthode `string()`.
 
 ```swift title="Swift"
 struct ContentView: View {

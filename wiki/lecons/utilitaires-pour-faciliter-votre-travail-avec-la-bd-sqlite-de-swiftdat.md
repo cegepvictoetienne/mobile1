@@ -4,21 +4,19 @@
 
 Le chemin de la base de données SQLite générée par SwiftData dans le simulateur est plutôt complexe :
 
-`/Users/monnom/Library/Developer/CoreSimulator/Devices/[UDID]/data/Containers/Data/Application/[app GUID]/Library/Application Support/default.store`
+`~/Library/Developer/CoreSimulator/Devices/[UDID]/data/Containers/Data/Application/[app GUID]/Library/Application Support/default.store`
 
 De plus, le app GUID change à chaque fois que l'application est exécutée.
 
 Pourtant, lors du développement de l'application, il est souvent requis de consulter les données de la BD afin de s'assurer que l'application fait bien son travail.
 
-J'ai donc écrit un petit script Python qui se charge de copier sur le bureau toutes les bases de données SwiftData présentes dans le simulateur.
+Ce petit script Python se charge de copier sur le bureau toutes les bases de données SwiftData présentes dans le simulateur. (Écrit par Christiane Lagacé)  
 
-Vous pouvez adapter le script si vous désirez effectuer la copie à un autre endroit.
-
-Vous devez sans faute ajuster le nom des dossiers pour qu'ils utilisent votre nom d'utilisateur.
+Adaptez le script au besoin. 
 
 Les instructions pour exécuter le fichier sont fournies dans le commentaire d'en-tête.
 
-```python title="Python"
+```python title="copier_default_store.py"
 #!/usr/bin/env python3
 
 """
@@ -27,8 +25,8 @@ N'écrase pas les fichiers existants. Ajoute plutôt un nombre à la fin du fich
 Utilisation : python3 copier_default_store.py
 Programmé par Christiane Lagacé : https://christianelagace.com
 Le 22 avril 2024
-Dernière modification par Christiane Lagacé
-Le 27 janvier 2026
+Dernière modification par Étienne Rivard
+Le 26 décembre 2026
 """
 
 import os, shutil
@@ -36,8 +34,8 @@ import os, shutil
 # Constantes
 
 DEBUT_FICHIER = 'default.store'
-DOSSIER_SOURCE = '/Users/monnom/Library/Developer/CoreSimulator/Devices'
-DOSSIER_CIBLE = '/Users/monnom/Desktop/BD'
+DOSSIER_SOURCE = '~/Library/Developer/CoreSimulator/Devices'
+DOSSIER_CIBLE = '~/Desktop/BD'
 
 def creer_dossier_cible_si_inexistant():
     """
@@ -112,7 +110,7 @@ if __name__ == "__main__":
     main()
 ```
 
-Attention : ce script copiera également les fichiers `default.store` et `default.store.*` situés dans un dossier au format `/Users/monnom/Library/Developer/CoreSimulator/Devices/[UDID]/data/Library/Application Support` (notez la fin du chemin qui est différente, notamment par l'absence du [app GUID]).
+Attention : ce script copiera également les fichiers `default.store` et `default.store.*` situés dans un dossier au format `~/Library/Developer/CoreSimulator/Devices/[UDID]/data/Library/Application Support` (notez la fin du chemin qui est différente, notamment par l'absence du [app GUID]).
 
 Cette base de données fait partie de l'implémentation interne de SwiftData. Elle ne contient pas les tables liées à vos modèles.
 
@@ -149,7 +147,7 @@ import os
 # Constantes
 
 DEBUT_FICHIER = 'default.store'
-DOSSIER_SOURCE = '/Users/monnom/Library/Developer/CoreSimulator/Devices'
+DOSSIER_SOURCE = '~/Library/Developer/CoreSimulator/Devices'
 
 def main():
     """

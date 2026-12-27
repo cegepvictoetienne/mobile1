@@ -80,7 +80,8 @@ Pour générer un script SQL de la base de données avec Valentina Studio :
 - Ouvrez la base de données.
 - Dans l'onglet **Schema Editor**, faites un clic droit sur la BD puis choissez **Créer Dump**.
 
-  ![Créer Dump](images/Valentina-ExporterSQL-1.png)
+  ![Créer Dump](images/Valentina-ExporterSQL-1.png)  
+
 - Dans l'écran **Créer Dump**, choisissez le format de sortie **SQL**.
 
   La traduction fait défaut dans la zone **Dump Content**. Vous devez choisir entre :
@@ -89,5 +90,6 @@ Pour générer un script SQL de la base de données avec Valentina Studio :
   - Structure et données (indiqué par Structure et registres)
   - Données seulement (indiqué par Disques seulement).
 
-  ![Options](images/Valentina-ExporterSQL-2.png)
+  ![Options](images/Valentina-ExporterSQL-2.png)  
+  
 - Choisissez les options désirées dans les écrans suivants et le script sera enregistré à l'endroit que vous aurez spécifié.

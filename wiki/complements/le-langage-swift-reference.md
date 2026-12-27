@@ -63,13 +63,13 @@ let prix: Decimal = 69.44
 
 Si on initialise une variable de type Decimal à partir d'une chaîne, il faut tenir compte que le résultat pourrait être nil si la chaîne n'était pas conforme.
 
-Dans cet exemple, il est sécuritaire d'utiliser l'[opérateur de déballage forcé (!)](le-langage-swift-reference.md#les-optionnels) puisque la chaîne est codée en dur et qu'on est certains que la valeur pourra être convertie en Decimal.
+Dans cet exemple, il est sécuritaire d'utiliser l'opérateur de déballage forcé (`!`) puisque la chaîne est codée en dur et qu'on est certains que la valeur pourra être convertie en Decimal.
 
 ```swift title="Swift"
 let prix = Decimal(string: "69.44")!
 ```
 
-Dans d'autres contextes, il est préférable d'utiliser [if let](le-langage-swift-reference.md#liaison-optionnelle-if-let-guard-let).
+Dans d'autres contextes, il est préférable d'utiliser `if let`.
 
 ```swift title="Swift"
 if let prix = Decimal(string: prixSaisi) {
@@ -848,7 +848,7 @@ Une autre technique pour déclarer une variable optionnelle est de faire suivre 
 var nom: String!
 ```
 
-La différence entre un optionnel implicitement déballé (!) et un optionnel régulier (?), c'est qu'il sera possible d'accéder à l'optionnel implicitement déballé sans avoir recours à l'opérateur de déballage forcé ([voir plus bas](le-langage-swift-reference.md#les-optionnels)).
+La différence entre un optionnel implicitement déballé (!) et un optionnel régulier (?), c'est qu'il sera possible d'accéder à l'optionnel implicitement déballé sans avoir recours à l'opérateur de déballage forcé (voir plus bas).
 
 Attention : l'utilisation d'un optionnel implicitement déballé est un compromis entre la commodité et la sécurité. En effet, ceci permet d'accéder à une variable sans devoir la faire suivre par l'opérateur de déballage forcé mais si on accède à cette variable alors que sa valeur est nil, l'application plantera comme c'est le cas avec un optionnel régulier.
 
@@ -930,7 +930,7 @@ let premier = items?.first ?? Item(code: "A", titre: "Item A")
 
 ## Liaison optionnelle (if let / guard let)
 
-Lorsqu'on travaille avec des [optionnels](le-langage-swift-reference.md#les-optionnels), les instructions `if let` et `guard let`, qui utilisent le mécanisme de liaison optionnelle (en anglais : **optional binding**) permettent d'écrire du code élégant et efficace.
+Lorsqu'on travaille avec des optionnels, les instructions `if let` et `guard let`, qui utilisent le mécanisme de liaison optionnelle (en anglais : **optional binding**) permettent d'écrire du code élégant et efficace.
 
 Il s'agit de raccourcis pour utiliser une variable optionnelle de façon sécuritaire. Ils permettent d'exécuter une section de code seulement lorsque la variable ne contient pas la valeur nil.
 

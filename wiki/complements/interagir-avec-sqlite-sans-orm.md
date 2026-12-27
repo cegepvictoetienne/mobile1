@@ -105,7 +105,7 @@ struct ContentView: View {
 }
 ```
 
-Vous pouvez désormais poursuivre votre développement pour [afficher des données tirées de la base de données](interagir-avec-sqlite-sans-orm.md#afficher-des-donnees-tirees-de-la-bd).
+Vous pouvez désormais poursuivre votre développement pour afficher des données tirées de la base de données.
 
 ??? info "Pour plus d'information"
 
@@ -122,7 +122,7 @@ Vous pouvez désormais poursuivre votre développement pour [afficher des donné
 Note : Cette fiche présente une technique pour travailler avec SQLite sans ORM.   
 Depuis iOS 17, il est préférable de travailler avec [SwiftData](../lecons/swiftdata.md#quest-ce-que-swiftdata).
 
-Maintenant que notre application SwiftUI est capable de se [brancher à la base de données](interagir-avec-sqlite-sans-orm.md#ouverture-de-la-base-de-donnees-sqlite), il est possible d'afficher dans une vue les résultats d'une requête SQL.
+Maintenant que notre application SwiftUI est capable de se brancher à la base de données, il est possible d'afficher dans une vue les résultats d'une requête SQL.
 
 ### Modèles pour représenter chacune des tables de la BD
 
@@ -145,7 +145,7 @@ struct Item: Identifiable {
 
 ### Méthode pour effectuer le SELECT
 
-Dans le [fichier de la classe GestionBD](interagir-avec-sqlite-sans-orm.md#ouverture-de-la-base-de-donnees-sqlite), ajoutons une méthode qui créera un tableau avec les résultats d'une requête SELECT.
+Dans le fichier de la classe `GestionBD`, ajoutons une méthode qui créera un tableau avec les résultats d'une requête SELECT.
 
 Pour chaque champ de la requête SELECT, on retrouvera sa valeur à l'aide d'une fonction dont le nom est au format [sqlite3_column_xxxx()](https://www.sqlite.org/capi3ref.html#sqlite3_column_blob) où xxxx est remplacé par le type de la variable.
 
@@ -296,7 +296,7 @@ Il ne faut jamais faire une concaténation pour monter une telle requête car ce
 let requete: String = "SELECT code, description FROM items WHERE id=" + String(id)
 ```
 
-La technique exposée dans la fiche « [Afficher des données tirées de la BD](interagir-avec-sqlite-sans-orm.md#afficher-des-donnees-tirees-de-la-bd) » doit être adaptée comme suit.
+La technique exposée dans la fiche « Afficher des données tirées de la BD » doit être adaptée comme suit.
 
 Chaque variable est remplacée par un point d'interrogation dans la requête.
 
@@ -306,7 +306,7 @@ Le premier paramètre de cette fonction est toujours le pointeur créé lors de 
 
 Le deuxième paramètre représente la position du point d'interrogation dans la requête. Le premier point d'interrogation est en position 1.
 
-Le troisième paramètre est la valeur que le point d'interrogation doit prendre. Les explications détaillées sont fournies [plus bas](interagir-avec-sqlite-sans-orm.md#requete-sqlite-avec-parametres).
+Le troisième paramètre est la valeur que le point d'interrogation doit prendre. Les explications détaillées sont fournies plus bas.
 
 ```swift title="Swift"
 func listeItems(id: Int) -> [Item] {
@@ -473,11 +473,11 @@ Lorsqu'on connaît les principes pour interagir avec une base de données SQLite
 
 Voici les étapes pour y arriver :
 
-- [Effectuer le branchement à la base de données](interagir-avec-sqlite-sans-orm.md#ouverture-de-la-base-de-donnees-sqlite). Ceci sera généralement fait dans la méthode `init()` du ContentView.
+- Effectuer le branchement à la base de données. Ceci sera généralement fait dans la méthode `init()` du ContentView.
 - Les données à afficher seront souvent saisies dans un formulaire.
-- Une fois la saisie complétée, un bouton permettra [d'enregistrer les données](interagir-avec-sqlite-sans-orm.md#requete-sqlite-avec-parametres).
+- Une fois la saisie complétée, un bouton permettra d'enregistrer les données.
 - Au besoin, un mécanisme permettra de [synchroniser les données dans l'infonuagique](../lecons/synchronisation-des-donnees-locales-dans-le-nuage.md#approches-possibles-pour-la-synchronisation).
-- Une fois la vue du formulaire refermée, il faudra que les nouvelles données [apparaissent automatiquement dans la liste de données](interagir-avec-sqlite-sans-orm.md#gerer-le-rafraichissement-de-la-liste-apres-insertion).
+- Une fois la vue du formulaire refermée, il faudra que les nouvelles données apparaissent automatiquement dans la liste de données.
 - Dans tous les cas, l'usager doit être informé de l'état de l'opération avec un message de succès ou d'erreur selon le cas.
 
 ## Gérer le rafraîchissement de la liste après insertion
@@ -556,7 +556,7 @@ Depuis iOS 17, il est préférable de travailler avec [SwiftData](../lecons/swif
 
 Une application mobile qui interagit avec une base de données ne peut pas modifier directement la base de données livrée avec son paquet.
 
-Elle doit [copier la base de données vers un dossier dans lequel elle peut écrire](interagir-avec-sqlite-sans-orm.md#ouverture-de-la-base-de-donnees-sqlite), par exemple `Application Support Directory`.
+Elle doit copier la base de données vers un dossier dans lequel elle peut écrire, par exemple `Application Support Directory`.
 
 Si vous souhaitez consulter la base de données après que des données aient été modifiées par l'application, vous devrez retrouver le fichier dans lequel ces modifications ont eu lieu.
 

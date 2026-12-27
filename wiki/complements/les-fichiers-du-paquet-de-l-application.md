@@ -27,7 +27,7 @@ Les fichiers ainsi ajoutés feront partie du paquet (**bundle**) qui sera instal
 
 ### Valider l'ajout dans le paquet
 
-Pour vous assurer que vous avez bien ajouté le fichier au paquet, suivez ces instructions : « [Quels fichiers sont inclus dans le paquet?](les-fichiers-du-paquet-de-l-application.md#quels-fichiers-sont-inclus-dans-le-paquet) ».
+Pour vous assurer que vous avez bien ajouté le fichier au paquet, suivez ces instructions : « Quels fichiers sont inclus dans le paquet? ».
 
 ### Pour éviter de dupliquer la base de données
 

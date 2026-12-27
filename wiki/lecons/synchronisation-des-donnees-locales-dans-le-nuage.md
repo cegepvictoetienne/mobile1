@@ -16,7 +16,7 @@ Par contre, SQLite n'est pas conçu pour un accès à distance alors cette solut
 
 ### Synchronisation dans un sens
 
-Une solution plus flexible consiste à [créer une base de données sur un serveur distant – par exemple une base de données MySQL – puis à y recopier les modifications en appelant un service Web](synchronisation-des-donnees-locales-dans-le-nuage.md#service-web-pour-synchroniser-les-donnees).
+Une solution plus flexible consiste à créer une base de données sur un serveur distant – par exemple une base de données MySQL – puis à y recopier les modifications en appelant un service Web.
 
 De cette façon, les données pourront être accessibles à distance.
 
@@ -26,13 +26,13 @@ Avec cette approche, l'unique source de vérité pour les données est la base d
 
 La synchronisation dans les deux sens est une solution encore plus intéressante mais également plus complexe à mettre en oeuvre.
 
-Les concepts pour développer une telle synchronisation sont exposées dans la fiche « [Synchronisation dans les deux sens](synchronisation-des-donnees-locales-dans-le-nuage.md#synchronisation-dans-les-deux-sens) ».
+Les concepts pour développer une telle synchronisation sont exposées dans la fiche « Synchronisation dans les deux sens ».
 
 ### Outils spécialisés
 
 Il existe des outils spécialisés qui se chargent de toute la poutine pour synchroniser une base de données locale dans le nuage.
 
-Avec SwiftData, [la synchronisation dans iCloud est relativement facile à mettre en place](synchronisation-des-donnees-locales-dans-le-nuage.md#synchroniser-les-donnees-dans-icloud-avec-swiftdata).
+Avec SwiftData, la synchronisation dans iCloud est relativement facile à mettre en place.
 
 Voici quelques autres outils qui sont généralement efficaces. Cependant, pour la plupart, la version gratuite offre une quantité de données limitée.
 
@@ -465,7 +465,7 @@ def ajouter_erreur(retour, code, exception=None, client=None):
 
 Avant de tenter de consommer le service Web dans une application mobile, il est bon de tester son fonctionnement de façon manuelle.
 
-La technique pour effectuer un tel test est expliquée dans la fiche « [Tester un service Web (API) manuellement avec Postman](synchronisation-des-donnees-locales-dans-le-nuage.md#tester-un-service-web-api-manuellement-avec-postman) ».
+La technique pour effectuer un tel test est expliquée dans la fiche « Tester un service Web (API) manuellement avec Postman ».
 
 ### Consommer le service Web
 
@@ -483,7 +483,7 @@ Une fois le service Web écrit et testé, vous êtes prêts à le consommer dans
 
 ## Synchronisation dans les deux sens
 
-Si vous avez bien compris comment développer un service Web pour effectuer une [synchronisation dans un sens](synchronisation-des-donnees-locales-dans-le-nuage.md#service-web-pour-synchroniser-les-donnees), vous êtes maintenant prêts pour l'étape suivante : la synchronisation dans deux sens.
+Si vous avez bien compris comment développer un service Web pour effectuer une synchronisation dans un sens, vous êtes maintenant prêts pour l'étape suivante : la synchronisation dans deux sens.
 
 L'avantage de cette technique, c'est que si les données sont modifiées directement en ligne ou encore si la synchronisation provient de plusieurs appareils mobiles, les données présentes dans la base de données distante seront également disponibles dans chacune des bases de données locales.
 

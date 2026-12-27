@@ -98,7 +98,7 @@ Notez que cette procédure supprimera toutes les données en cache du simulateur
   xcrun simctl --set previews delete all
   ```
 
-  Ceci supprimera les fichiers présents dans le dossier `/Users/monnom/Library/Developer/Xcode/UserData/Previews/Simulator Devices`.
+  Ceci supprimera les fichiers présents dans le dossier `~/Library/Developer/Xcode/UserData/Previews/Simulator Devices`.
 
 ## Si la commande ne fonctionne pas
 

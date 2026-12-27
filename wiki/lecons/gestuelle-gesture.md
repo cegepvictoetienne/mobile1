@@ -8,7 +8,7 @@ Parmi les gestes les plus courants, on retrouve :
 
 - [TapGesture](https://developer.apple.com/documentation/swiftui/tapgesture)
 - [LongPressGesture](https://developer.apple.com/documentation/swiftui/longpressgesture)
-- [DragGesture](gestuelle-gesture.md#deplacer-une-vue-a-laide-de-draggesture)
+- `DragGesture`
 - [MagnifyGesture](https://developer.apple.com/documentation/swiftui/magnifygesture) (notez que MagnificationGesture est obsolète)
 - [RotationGesture](https://developer.apple.com/documentation/swiftui/rotationgesture)
 

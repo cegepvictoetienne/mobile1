@@ -363,4 +363,4 @@ Si vous devez déboguer une application qui utilise un capteur ou une autre fonc
 
 Pour y parvenir, il suffit d'[installer l'application sur le téléphone à partir de Xcode](installer-une-application-swiftui-sur-iphone.md#installation-sans-passer-par-lappstore).
 
-Tant que le téléphone est branché à Xcode, tous les outils de débogage sont disponibles : points d'arrêt, [console lldb](deboguer-une-application-swiftui.md#fenetre-de-debogage-de-bas-niveau-lldb-low-level-debugger), etc.
+Tant que le téléphone est branché à Xcode, tous les outils de débogage sont disponibles : points d'arrêt, console `lldb`, etc.

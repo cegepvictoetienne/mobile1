@@ -44,7 +44,7 @@ Note importante : Il y a un problème avec ce code.
   
 La première fois que l'application est lancée et que la permission est demandée à l'usager, la latitude et la longitude seront toujours à 0. Les vraies valeurs ne seront affichées que la prochaine fois que l'application sera lancée.   
   
-Pour régler ce problème, il n'y a pas d'autre choix que de [passer par un délégué](les-coordonnees-geographiques-de-l-appareil-mobile.md#corelocation-ou-se-situe-lappareil-mobile) puisque c'est la seule façon de pouvoir lancer la lecture seulement lorsque la permission est obtenue.
+Pour régler ce problème, il n'y a pas d'autre choix que de passer par un délégué puisque c'est la seule façon de pouvoir lancer la lecture seulement lorsque la permission est obtenue.
 
 Je vous présente tout de même ce code ici puisqu'il est plutôt simple à comprendre.
 
@@ -167,7 +167,7 @@ struct ContentView: View {
 
 ## Avoir accès aux coordonnées de localisation en tout temps
 
-Dans la fiche « [CoreLocation : où se situe l'appareil mobile?](les-coordonnees-geographiques-de-l-appareil-mobile.md#corelocation-ou-se-situe-lappareil-mobile) », je vous ai expliqué comment coder une application SwiftUI qui affiche la latitude et la longitude de l'appareil mobile. Cette technique permet de connaître la position seulement lorsque l'application est active.
+Dans la fiche « CoreLocation : où se situe l'appareil mobile? », je vous ai expliqué comment coder une application SwiftUI qui affiche la latitude et la longitude de l'appareil mobile. Cette technique permet de connaître la position seulement lorsque l'application est active.
 
 Dans certains cas, une application a besoin de connaître la position de l'appareil mobile en tout temps, même lorsque l'application n'est pas active.
 
@@ -263,7 +263,7 @@ Avant de débuter le codage, il faut [ajouter une clé dans Info.plist](../lecon
 
 Il s'agit de la clé [NSLocationWhenInUseUsageDescription](https://developer.apple.com/documentation/bundleresources/information_property_list/nslocationwheninuseusagedescription) (Privacy - Location When In Use Usage Description) pour laquelle vous devez préciser un message du genre « $(PRODUCT_NAME) désire connaître votre position. ».
 
-Afin que la permission soit demandée à l'usager, vous devrez instancier un objet de type [CLLocationManager](https://developer.apple.com/documentation/corelocation/cllocationmanager). Inutile de coder une [classe qui répond au protocole CLLocationManagerDelegate](les-coordonnees-geographiques-de-l-appareil-mobile.md#corelocation-ou-se-situe-lappareil-mobile) comme on le fait quand on désire que CLLocationManager nous retourne des informations sur la position actuelle. Une simple instanciation d'objet suffit.
+Afin que la permission soit demandée à l'usager, vous devrez instancier un objet de type [CLLocationManager](https://developer.apple.com/documentation/corelocation/cllocationmanager). Inutile de coder une classe qui répond au protocole `CLLocationManagerDelegate` comme on le fait quand on désire que CLLocationManager nous retourne des informations sur la position actuelle. Une simple instanciation d'objet suffit.
 
 ### Code de l'application
 

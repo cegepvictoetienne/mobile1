@@ -63,7 +63,7 @@ Source :<https://xkcd.com/149/>
 
 ### Configurations sudo
 
-C'est le fichier [sudoers](gestion-des-droits-pour-usagers-non-administrateurs.md#fichier-sudoers) qui spécifie quels usagers peuvent utiliser `sudo` et qu'est-ce qu'ils peuvent faire avec cette commande.
+C'est le fichier `sudoers` qui spécifie quels usagers peuvent utiliser `sudo` et qu'est-ce qu'ils peuvent faire avec cette commande.
 
 Pour les usagers qui font partie du groupe `admin`, voici la ligne qui leur permet d'utiliser `sudo`.
 

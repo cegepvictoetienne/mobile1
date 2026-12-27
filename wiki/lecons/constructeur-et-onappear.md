@@ -32,7 +32,7 @@ struct ContentView: View {
 
 ### Cas des variables d'état
 
-L'initialisation de variable d'état dans le `init()` pourrait poser problème dans certaines circonstantes. Il faudra à ce moment vous tourner vers [.onAppear()](constructeur-et-onappear.md#onappear) pour effectuer le travail.
+L'initialisation de variable d'état dans le `init()` pourrait poser problème dans certaines circonstantes. Il faudra à ce moment vous tourner vers `.onAppear()` pour effectuer le travail.
 
 Le problème se posera notamment lorsque **toutes** les propriétés ont déjà reçu une valeur lors de leur déclaration.
 
@@ -58,7 +58,7 @@ struct ContentView: View {
 
 ## .onAppear()
 
-Puisque la vue est une structure, il est possible d'effectuer une partie du travail d'initalisation [en définissant un constructeur](constructeur-et-onappear.md#init).
+Puisque la vue est une structure, il est possible d'effectuer une partie du travail d'initalisation en définissant un constructeur.
 
 Le travail du constructeur survient très tôt dans le cycle de vie d'une application SwiftUI. Pour cette raison, certaines opérations d'initialisation ne peuvent pas être réalisées dans le constructeur.
 

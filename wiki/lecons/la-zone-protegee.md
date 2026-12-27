@@ -47,7 +47,7 @@ Je vous présente ici des techniques pour modifier le fond d'écran d'une applic
 
 Une technique de base pour modifier la couleur de fond de l'écran consiste à utiliser un `ZStack` avec une couleur et le reste de la vue sera affiché par-dessus.
 
-Si on ne prend pas certaines précautions, seule la [zone protégée](la-zone-protegee.md#zone-protegee-safe-area) est recouverte.
+Si on ne prend pas certaines précautions, seule la zone protégée est recouverte.
 
 ```swift title="SwiftUI"
 struct ContentView: View {

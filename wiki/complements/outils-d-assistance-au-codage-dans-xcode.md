@@ -93,7 +93,7 @@ Si vous devez coder dans un contexte où l'assistance au codage est interdite, v
 
 ### Assistance au codage alimentée par l'IA
 
-L'[assistance au codage alimentée par l'IA](outils-d-assistance-au-codage-dans-xcode.md#assistance-au-codage-alimentee-par-lia) consiste à configurer Xcode pour qu'il intègre un outil d'intelligence artificielle générative, par exemple ChatGPT ou Claude.AI.
+L'assistance au codage alimentée par l'IA consiste à configurer Xcode pour qu'il intègre un outil d'intelligence artificielle générative, par exemple ChatGPT ou Claude.AI.
 
 Pour désactiver l'assistance au codage alimentée par l'IA :
 
@@ -105,7 +105,7 @@ Pour désactiver l'assistance au codage alimentée par l'IA :
 
 ### Prédictions de code
 
-Les [prédictions de code](outils-d-assistance-au-codage-dans-xcode.md#predictions-de-code) surviennent lorsque Xcode suggère du code après avoir analysé ce que le développeur est en train de coder. Il affiche alors en semi-transparence ce qu'il croit que le développeur pourrait vouloir écrire.
+Les prédictions de code surviennent lorsque Xcode suggère du code après avoir analysé ce que le développeur est en train de coder. Il affiche alors en semi-transparence ce qu'il croit que le développeur pourrait vouloir écrire.
 
 Pour désactiver les prédictions de code :
 
@@ -117,7 +117,7 @@ Pour désactiver les prédictions de code :
 
 ### Complétion de code
 
-La [complétion de code](outils-d-assistance-au-codage-dans-xcode.md#completion-de-code) consiste à afficher dans un rectangle gris des éléments de syntaxe, par exemple les types disponibles selon le contexte.
+La complétion de code consiste à afficher dans un rectangle gris des éléments de syntaxe, par exemple les types disponibles selon le contexte.
 
 Pour désactiver la complétion de code :
 

@@ -48,7 +48,7 @@ struct ContentView: View {
 
 ### Enregistrer une paire clé-valeur
 
-Puisque la variable a été déclarée avec @AppStorage, il suffit de lui assigner une valeur pour que l'information soit enregistrée [dans le fichier .plist des préférences utilisateur](les-preferences-utilisateur.md#ou-sont-enregistrees-les-preferences-utilisateur).
+Puisque la variable a été déclarée avec @AppStorage, il suffit de lui assigner une valeur pour que l'information soit enregistrée dans le fichier .plist des préférences utilisateur.
 
 ```swift title="SwiftUI"
 Button("Cliquez ici", action: {
@@ -92,7 +92,7 @@ struct AutreVue: View {
 
 ## Où sont enregistrées les préférences utilisateur?
 
-Lorsque vous enregistrez des préférences utilisateur à l'aide de [UserDefaults](../complements/preferences-utilisateur-avec-userdefaults.md) ou [@AppStorage](les-preferences-utilisateur.md#appstorage), les informations sont enregistrées dans un fichier .plist (**property list**).
+Lorsque vous enregistrez des préférences utilisateur à l'aide de [UserDefaults](../complements/preferences-utilisateur-avec-userdefaults.md) ou `@AppStorage`, les informations sont enregistrées dans un fichier .plist (**property list**).
 
 Pendant le développement de votre application, le fichier .plist sera créé sur votre ordinateur dès que vous lancez l'application dans le simulateur de Xcode.
 

@@ -1,7 +1,7 @@
 # Exercice : S'approprier son mac  
 
 !!! Note
-    Puisque vous n'êtes pas administrateurs sur votre Mac, les applications installées à partir du Web devront être placées dans un dossier pour lequel vous possédez les droits d'écriture, par exemple `/users/monnom/Applications`. Si vous tentez de faire glisser le fichier .app dans le dossier Applications tel que le suggère la procédure habituelle, on vous demandera un mot de passe administrateur. Vous devrez plutôt faire un copier/coller manuel du fichier .app vers un dossier pour lequel vous possédez les droits d'écriture.
+    Puisque vous n'êtes pas administrateurs sur votre Mac, les applications installées à partir du Web devront être placées dans un dossier pour lequel vous possédez les droits d'écriture, par exemple `~/Applications`. Si vous tentez de faire glisser le fichier .app dans le dossier Applications tel que le suggère la procédure habituelle, on vous demandera un mot de passe administrateur. Vous devrez plutôt faire un copier/coller manuel du fichier .app vers un dossier pour lequel vous possédez les droits d'écriture.
 
 1. Modifiez le mot de passe de votre Mac.
 2. Associez votre Mac à votre compte iCloud. Au besoin, créez un nouveau compte iCloud. Vous aurez besoin de ce compte pendant le développement de vos applications.
@@ -28,7 +28,7 @@ de « Ce PC » sous Windows.
 (vous préférerez travailler avec Xcode pour programmer).
 16. Associez les fichiers .txt à Geany.
 17. Installez les services docker. Vous en aurez besoin plus tard dans la session.   
-    1. Notez que même avec une installation dans le dossier /users/monnom/Applications , vous aurez besoin d'un mot de passe admin lors de l'installation de Docker. Vous demanderez à votre prof de l'entrer pour vous lorsque requis.  
+    1. Notez que même avec une installation dans le dossier ~/Applications , vous aurez besoin d'un mot de passe admin lors de l'installation de Docker. Vous demanderez à votre prof de l'entrer pour vous lorsque requis.  
     1. Pour vous assurer que votre installation soit fonctionnelle, créez un fichier Python qui fait un echo de "Hello World" (suivez les instructions dans [la fiche d'installation](../complements/docker-services.md)).   
 18. Dans une fenêtre Terminal, lancez la commande which python3 pour voir où Python est installé par défaut sur macOS.   
 19. Installez Seashore (éditeur d'images, icône de poisson bleu et blanc) à partir de l'AppStore.  
