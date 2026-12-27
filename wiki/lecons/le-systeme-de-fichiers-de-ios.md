@@ -45,11 +45,11 @@ let urlFichier = urlDocuments.appendingPathComponent("monfichier.txt")
 
 Sur le simulateur de Xcode, vous obtiendrez un chemin du genre :
 
-`/Users/monnom/Library/Developer/CoreSimulator/Devices/3353EB31-5EE8-41E4-8082-EFD9CCE18842/data/Containers/**Data/Application**/20AB6A48-62A1-48EF-8F24-B22588598685/**Documents**/monfichier.txt`
+<code>/Users/monnom/Library/Developer/CoreSimulator/Devices/3353EB31-5EE8-41E4-8082-EFD9CCE18842/data/Containers/<strong>Data/Application</strong>/20AB6A48-62A1-48EF-8F24-B22588598685/<strong>Documents</strong>/monfichier.txt</code>
 
 Remarquez que dans ce chemin, on retrouve deux séries de caractères, que l'on appelle respectivement UDID et App GUID, qui seront probablement différents pour vous.  
   
-Sur un même poste de travail, il y a un UDID propre à chacun des périphériques utilisés dans le simulateur et un Ap GUID propre à chaque installation de l'application.
+Sur un même poste de travail, il y a un UDID propre à chacun des périphériques utilisés dans le simulateur et un App GUID propre à chaque installation de l'application.
 
 #### Application Support Directory
 
@@ -59,15 +59,9 @@ Les fichiers qui ne doivent pas être visibles pour l'usager utiliseront plutôt
 let urlApplicationSupport = URL.applicationSupportDirectory
 ```
 
-ou, pour le code développé avant iOS 16 :
-
-```swift title="Swift"
-let urlApplicationSupport = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-```
-
 Cette fois, après avoir fait `.appendingPathComponent("monfichier.txt")`, le chemin sera sous la forme :
 
-`/Users/monnom/Library/Developer/CoreSimulator/Devices/3353EB31-5EE8-41E4-8082-EFD9CCE18842/data/Containers/**Data/Application**/20AB6A48-62A1-48EF-8F24-B22588598685/**Library/Application Support**/monfichier.txt`
+<code>/Users/monnom/Library/Developer/CoreSimulator/Devices/3353EB31-5EE8-41E4-8082-EFD9CCE18842/data/Containers/<strong>Data/Application</strong>/20AB6A48-62A1-48EF-8F24-B22588598685/<strong>Library/Application Support</strong>/monfichier.txt</code>
 
 #### Bundle
 
@@ -83,7 +77,7 @@ if let urlPaquet = Bundle.main.url(forResource: "monfichier", withExtension: "tx
 
 Le chemin sera sous la forme :
 
-`/Users/monnom/Library/Developer/CoreSimulator/Devices/3353EB31-5EE8-41E4-8082-EFD9CCE18842/data/Containers/**Bundle/Application**/BDEC27B7-E77F-46D8-9261-6247C0E5992F/**MonProjet.app**/monfichier.txt`
+<code>/Users/monnom/Library/Developer/CoreSimulator/Devices/3353EB31-5EE8-41E4-8082-EFD9CCE18842/data/Containers/<strong>Bundle/Application</strong>/BDEC27B7-E77F-46D8-9261-6247C0E5992F/<strong>MonProjet.app</strong>/monfichier.txt</code>
 
 Si l'application a besoin de modifier un fichier inclus dans le paquet, elle devra d'abord le copier dans un des dossiers dans lesquels elle a le droit d'écrire.
 
